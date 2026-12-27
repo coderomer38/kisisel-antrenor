@@ -13,3 +13,5 @@ Veriler yalnızca kullanılan cihazın tarayıcısında saklanır, hiçbir sunuc
 Başka cihaza geçerken uygulamadaki "Yedek al" düğmesini kullan.
 
 Genel fitness aracıdır, tıbbi tavsiye yerine geçmez.
+
+Telefonda ana ekrana eklenebilir ve bir kez açıldıktan sonra internetsiz çalışır. Yazı tipi: Archivo (SIL OFL, `fonts/LICENSE`).
