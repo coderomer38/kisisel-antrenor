@@ -1,0 +1,15 @@
+# Kişisel Antrenör
+
+Profil bazlı, 12 haftalık antrenman programı çıkaran tek dosyalık web uygulaması.
+
+**Canlı adres:** https://coderomer38.github.io/kisisel-antrenor/
+
+- Vücut ağırlığı, hibrit ve karma programlar
+- Kilo önerisi, antrenman kaydı ve ilerleme grafikleri
+- A4 çıktı ve PDF
+- Türkçe veya orijinal hareket adları
+
+Veriler yalnızca kullanılan cihazın tarayıcısında saklanır, hiçbir sunucuya gönderilmez.
+Başka cihaza geçerken uygulamadaki "Yedek al" düğmesini kullan.
+
+Genel fitness aracıdır, tıbbi tavsiye yerine geçmez.
