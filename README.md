@@ -6,6 +6,7 @@ Profil bazlı, 12 haftalık antrenman programı çıkaran tek dosyalık web uygu
 
 - Vücut ağırlığı, hibrit ve karma programlar
 - Kilo önerisi, antrenman kaydı ve ilerleme grafikleri
+- 80 hareketin her biri için animasyonlu anlatım
 - A4 çıktı ve PDF
 - Türkçe veya orijinal hareket adları
 
