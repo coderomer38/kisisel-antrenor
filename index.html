@@ -189,6 +189,25 @@ summary{cursor:pointer}svg.ic{width:24px;height:24px;fill:none;stroke:currentCol
   @media (max-width:389px){.stp{padding:10px 4px}.stp>div{grid-template-columns:36px minmax(0,1fr) 36px}#live .stp input{font-size:20px}}
   @media (max-height:700px) and (max-width:599px){#live .stage .figb{height:19dvh}.lh{margin-top:10px}.lh h2{font-size:19px!important}.lvb p{margin:6px 0}.rq{font-size:15px}}
   @media (max-height:500px) and (min-width:600px){.lvb.set{display:grid;grid-template-columns:38% 1fr;gap:0 16px;align-content:start}.lvb.set .note{grid-column:1/-1}#live .stage{position:sticky;top:0;align-self:start}#live .stage .figb{height:44dvh}.lh{margin-top:0}.lvf{display:flex;align-items:center;gap:12px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.rq{margin:0;flex:1;text-align:left}.rate{flex:2}.rate button{min-height:46px!important}}
+  /* İlerleme */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stk{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.stk>.big{font-size:clamp(56px,18vw,84px);font-stretch:125%;font-weight:800;line-height:.85;color:var(--pri);font-variant-numeric:tabular-nums}.stk h2{margin:0}
+  .dots{display:flex;gap:6px;margin-left:auto}.dots i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}.dots .on{background:var(--pri);box-shadow:none}
+  .hero .how2{margin-top:10px}.hero summary{color:#d6dae1;font-size:14px}.hero .how2 p{margin:0;font-size:14px}
+  .ch{display:flex;align-items:center;justify-content:space-between}.ch h3{margin:0;text-align:center}.ch h3 .mut{display:block;font-weight:500;font-stretch:100%;letter-spacing:0}.ch button{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%}.ch button:disabled{opacity:.3}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center;max-width:560px;margin-inline:auto}.cal b{font-size:13px;color:var(--mut);font-weight:600;padding:4px 0}
+  .cal>span,.cal>button{min-height:44px;padding:0;border:0;border-radius:12px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:15px;background:none}
+  .cal .pl{box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600}.cal .did{background:var(--pri);color:var(--onpri);font-weight:750}.cal .tod{outline:2px solid var(--ink);outline-offset:-2px}.cal .sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+  .leg{display:flex;align-items:center;gap:6px;margin:12px 0 0}.leg .k{width:16px;height:16px;border-radius:5px}.leg .k+.k,.leg .pl{margin-left:12px}.leg .did{background:var(--pri)}.leg .pl{box-shadow:inset 0 0 0 1.5px var(--mut)}
+  .cdet{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px;animation:up .35s var(--ease)}.cdet p{margin:6px 0 10px}
+  .mus.two .t{position:relative;height:10px;border-radius:5px}.mus.two u{position:absolute;inset:0 auto 0 0;background:var(--line);border-radius:5px}.mus.two i{position:absolute;inset:0 auto 0 0}.mus.two b .mut{font-weight:500}
+  .exs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}.exs .big{display:block;font-size:clamp(16px,4.6vw,21px)}
+  .prs li>span:not(.gl){flex:1;min-width:0}.prs .big{flex:none;font-size:22px;font-variant-numeric:tabular-nums}.prs small{font-size:13px;font-weight:600}
+  .bdg{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:18px 10px;text-align:center}.bdg li{display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}.bdg .mut{font-size:13px;line-height:1.3}
+  .disc{width:76px;height:76px;margin-bottom:6px}.disc circle{fill:none;stroke-width:5}.disc .bk{stroke:var(--line)}.disc .pg{stroke:var(--pri);transform:rotate(-90deg);transform-origin:center}.disc text{fill:var(--mut);font-weight:800;font-stretch:112%}.disc path{fill:none;stroke:var(--mut);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .disc.got .bk{fill:var(--pri);stroke:var(--hero)}.disc.got text{fill:#14171c}.disc.got path{stroke:#14171c}
+  main.enter .bdg .got .disc{animation:pop .45s var(--ease) both;animation-delay:calc(var(--i)*60ms + .2s)}main.enter .dots .on{animation:pop .4s var(--ease) both;animation-delay:calc(var(--i)*90ms + .2s)}main.enter .cal .did{animation:pop .4s .2s var(--ease) both}
+  .nb{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:10px 0}.nb .disc{width:60px;height:60px;margin:0;flex:none;animation:pop .5s .4s var(--ease) both}
   /* Bildirim, sayaç, yükleme */
   #toast{position:fixed;z-index:9;left:50%;top:calc(12px + env(safe-area-inset-top,0px));width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:10px;background:var(--hero);color:#fff;border-radius:16px;padding:12px 18px;font-weight:600;box-shadow:0 10px 34px rgba(0,0,0,.28);transform:translate(-50%,-160%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}
   #toast.on{transform:translate(-50%,0);visibility:visible}#toast svg{width:24px;height:24px;flex:none;color:var(--pri)}#toast.on path{stroke-dasharray:1;animation:draw .5s .2s var(--ease) both}
@@ -1085,14 +1104,7 @@ kayit(p){
   if(pain.length) h+=`<div class="card"><h3>Ağrı nedeniyle çıkarılanlar</h3><div class="row">${pain.map(n=>`<button data-unpain="${esc(n)}">${esc(nmPlain(n))} (geri al)</button>`).join('')}</div></div>`;
   return h;
 },
-takip(p){
-  const w=p.weights, df=w.length>1?Math.round((w[w.length-1].kg-w[0].kg)*10)/10:null, wk=p.logs.filter(l=>Date.now()-trDate(l.date)<6048e5).length;
-  let h=`<div class="tiles">${[[p.logs.length,'Toplam antrenman'],[wk,'Son 7 gün'],[df==null?'-':(df>0?'+':'')+num(df)+' kg','Kilo değişimi']].map(([a,b])=>`<div class="tile"><span class="big">${a}</span><span class="mut">${b}</span></div>`).join('')}</div><div class="card"><h3>Kilo kaydı</h3><form id="wf" class="row"><input name="kg" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Kilo (kg)" required><button class="primary">Ekle</button></form>${chart(p.weights.map(w=>+w.kg),'kg')}</div>`;
-  const best={}; p.logs.forEach(l=>l.items.forEach(i=>{const v=oneRM(+i.kg,+i.reps); if(v)(best[i.name]=best[i.name]||[]).push(v)}));
-  h+='<div class="card"><h3>Kuvvet gelişimi (tahmini 1 tekrar maksimum, Epley)</h3>'+(Object.keys(best).length?Object.entries(best).map(([n,a])=>`<div style="margin-top:18px"><b>${nm(n)}</b> Son ${num(a[a.length-1])} kg, en iyi ${num(Math.max(...a))} kg</div>${chart(a,'kg')}`).join(''):'<p class="mut">Ağırlıklı hareketleri 1-12 tekrarla kaydedince burada görünür.</p>')+'</div>';
-  h+=`<div class="card"><h3>Antrenman geçmişi (${p.logs.length})</h3><div class="scroll"><table class="stack"><tr class="h"><th>Tarih</th><th>Gün</th><th>Yapılanlar</th></tr>${p.logs.slice().reverse().map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.title)}</td><td>${l.items.map(i=>esc(`${nmPlain(i.name)}: ${setText(i)||'-'}${i.pain?' (ağrı)':''}`)).concat(l.cardio?[esc(`Kardiyo: ${l.cardio.min} dk, zorluk ${l.cardio.rpe||'-'}`)]:[]).join('<br>')}</td></tr>`).join('')}</table></div>${p.logs.length?'<button data-undo="1">Son kaydı sil</button>':''}</div>`;
-  return h;
-},
+takip(p){return takipHtml(p)},
 beslenme(p){const n=nutrition(p);return (n.blocked?'':`<div class="tiles">${[[n.kcal[0]===n.kcal[1]?n.kcal[0]:n.kcal.join('-'),'kcal, günlük enerji'],[n.protein.join('-')+' g','Günlük protein'],[num(n.bmi),'Beden kitle indeksi']].map(([a,b])=>`<div class="tile"><span class="big">${a}</span><span class="mut">${b}</span></div>`).join('')}</div>`)+nutritionHtml(p)},
 hareket(){
   return `<div class="card"><h2>Hareket kütüphanesi (${EX.length})</h2><p class="mut">Animasyonu izlemek için çizime bas.</p><input id="q" placeholder="Ara: squat, dambıl, omuz..." style="width:100%"><div class="scroll"><table id="lib" class="stack"><tr class="h"><th>Hareket</th><th>Grup</th><th>Seviye</th><th>Ekipman</th><th>Teknik</th></tr>${EX.map((e,i)=>`<tr><td><div class="exn">${figBtn(e[0])}<div><b>${e[0]}</b><div class="mut">${EN[i]}</div></div></div></td><td data-l="Grup">${PAT[e[1]]}</td><td data-l="Seviye">${e[2]}</td><td data-l="Ekipman">${e[3]?e[3].split('+').map(k=>EQUIP[k]).join(' + '):'Yok'}</td><td>${e[6]}</td></tr>`).join('')}</table></div></div>`;
@@ -1113,11 +1125,11 @@ yazdir(p){
   return `<div class="card"><h2>A4 çıktı</h2><div class="row">${weekSelect()}</div><div class="checks">${[['one','Seçili haftanın programı (boş kayıt kutularıyla)',1],['all','12 haftanın tamamı',0],['food','Beslenme özeti',0],['guide','Rehber ve güvenlik',1]].map(([k,v,c])=>`<label><input type="checkbox" class="po" value="${k}" ${c?'checked':''}>${v}</label>`).join('')}</div><p><button class="primary" data-print="1">Yazdır / PDF kaydet</button></p><p class="mut">Yazdırma penceresinde: kağıt A4, yön dikey, ölçek %100. Düğme bir şey yapmazsa sayfayı Chrome, Edge veya Safari'de aç.</p></div>`;
 }
 };
-function chart(a,unit){
-  if(a.length<2) return a.length?`<p class="mut">${a[0]} ${unit}. Grafik için en az 2 kayıt gerekir.</p>`:'';
+function chart(a,unit,dates){
+  if(a.length<2) return a.length?`<p class="mut">${num(a[0])} ${unit}. Grafik için en az 2 kayıt gerekir.</p>`:'';
   const mn=Math.min(...a),mx=Math.max(...a),sp=mx-mn||1;
   const X=i=>10+i*(300/(a.length-1)), Y=v=>mx===mn?61:92-(v-mn)/sp*62, pts=a.map((v,i)=>`${X(i)},${Y(v)}`).join(' '), n=a.length-1;
-  return `<svg class="chart" viewBox="0 0 320 112" role="img" aria-label="Gelişim grafiği: ilk ${a[0]} ${unit}, son ${a[n]} ${unit}"><path d="M10 92H310M10 30H310" stroke="var(--line)"/><polygon class="ar" points="10,100 ${pts} 310,100" fill="var(--pri)" opacity=".16"/><polyline class="ln" pathLength="1" points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(n)}" cy="${Y(a[n])}" r="5" fill="var(--pri)" stroke="var(--card)" stroke-width="2"/><g class="lb" font-size="11" fill="var(--mut)">${mx!==mn?`<text x="10" y="24">${num(mx)} ${unit}</text><text x="10" y="108">${num(mn)} ${unit}</text>`:''}<text x="310" y="${Y(a[n])<44?Y(a[n])+19:Y(a[n])-10}" text-anchor="end" font-weight="700" fill="var(--ink)">${num(a[n])} ${unit}</text></g></svg>`;
+  return `<svg class="chart" viewBox="0 0 320 ${dates?128:112}" role="img" aria-label="Gelişim grafiği: ilk ${a[0]} ${unit}, son ${a[n]} ${unit}"><path d="M10 92H310M10 30H310" stroke="var(--line)"/><polygon class="ar" points="10,100 ${pts} 310,100" fill="var(--pri)" opacity=".16"/><polyline class="ln" pathLength="1" points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(n)}" cy="${Y(a[n])}" r="5" fill="var(--pri)" stroke="var(--card)" stroke-width="2"/><g class="lb" font-size="11" fill="var(--mut)">${mx!==mn?`<text x="10" y="24">${num(mx)} ${unit}</text><text x="10" y="108">${num(mn)} ${unit}</text>`:''}<text x="310" y="${Y(a[n])<44?Y(a[n])+19:Y(a[n])-10}" text-anchor="end" font-weight="700" fill="var(--ink)">${num(a[n])} ${unit}</text>${dates?`<text x="10" y="124">${esc(dates[0])}</text><text x="310" y="124" text-anchor="end">${esc(dates[n])}</text>`:''}</g></svg>`;
 }
 function nutritionHtml(p){
   const n=nutrition(p);
@@ -1162,6 +1174,9 @@ document.addEventListener('click',e=>{
   if(d.demoplay){demo.play=!demo.play;demoBtn();if(demo.play){demo.last=0;requestAnimationFrame(demoTick);}return;}
   if(d.demoslow){demo.slow=!demo.slow;b.classList.toggle('on',demo.slow);b.setAttribute('aria-pressed',demo.slow);return;}
   if(d.file){$('#bf').click();return;}
+  if(d.cal){calOff=Math.min(0,calOff+ +d.cal);calSel=null;render();return;}
+  if(d.cald){calSel=calSel===+d.cald?null:+d.cald;render();return;}
+  if(d.hist){histAll=!histAll;render();return;}
   if(d.week){week=+d.week;openDays=null;render();return;}
   if(d.showinst){closeSheet();showInstall(!installEvt);return;}
   if(d.later){hideInstall(true);return;}
@@ -1193,9 +1208,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id==='bf'){const f=e.target.files[0];if(f)f.text().then(t=>{$('#bk').value=t;document.querySelector('[data-import]').click();});return;}
   if(e.target.id==='who'||e.target.id==='week') openDays=null;
-  if(e.target.id==='who'){S.cur=e.target.value;week=autoWeek(cur());save();render();}
+  if(e.target.id==='who'){calOff=0;calSel=exSel=null;histAll=false;S.cur=e.target.value;week=autoWeek(cur());save();render();}
   if(e.target.dataset.set){const k=e.target.dataset.set;S.set=cleanSet({...S.set,[k]:k==='sound'?e.target.value==='1':e.target.value});save();render();}
   if(e.target.id==='week'){week=+e.target.value;const k=[...document.querySelectorAll('.po')].map(x=>x.checked);render();document.querySelectorAll('.po').forEach((x,i)=>x.checked=k[i]);}
+  if(e.target.id==='exsel'){exSel=e.target.value;render();}
   if(e.target.id==='logday'){window.logDay=+e.target.value;render();}
 });
 document.addEventListener('input',e=>{ if(e.target.id==='q'){const q=e.target.value.toLocaleLowerCase('tr');document.querySelectorAll('#lib tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLocaleLowerCase('tr').includes(q)?'':'none'})}});
@@ -1211,7 +1227,7 @@ document.addEventListener('submit',e=>{
   }
   if(e.target.id==='lf'){
     const p=cur(), d=buildWeek(p,week).days[window.logDay];
-    const items=d.items.map((x,i)=>({name:x.name,kg:f.get('kg'+i),reps:f.get('reps'+i),rpe:f.get('rpe'+i),pain:f.has('pain'+i)})).filter(x=>x.reps||x.rpe||x.pain);
+    const items=d.items.map((x,i)=>({name:x.name,kg:f.get('kg'+i),reps:f.get('reps'+i),rpe:f.get('rpe'+i),pain:f.has('pain'+i),n:x.sets})).filter(x=>x.reps||x.rpe||x.pain);
     const cm=f.get('cmin'); const cardio=d.cardio&&+cm>0?{min:+cm,rpe:f.get('crpe')}:null;
     items.forEach(i=>{const x=d.items.find(y=>y.name===i.name); i.deload=weekInfo(week).deload; if(!i.kg&&x&&x.loaded){const l=loadFor(p,x,weekInfo(week),S.set); if(l&&l.kg&&i.reps) i.kg=String(l.kg);}});
     if(!items.length&&!cardio){msg='Kaydedilecek bir değer girmedin.';render();return;}
@@ -1229,6 +1245,97 @@ function startTimer(sec){clearInterval(tick);const el=$('#timer'),out=el.querySe
     ring.style.strokeDashoffset=left?100-Math.max(0,timerEnd-Date.now())/10/timerLen:0;
     if(!left){clearInterval(tick);tick=null;el.classList.add('done');if(navigator.vibrate)navigator.vibrate([200,100,200]);if(ac){const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+.4)}}};
   tick=setInterval(step,250);step();}
+/* ---- İlerleme: seri, takvim, kaslar, rekorlar, rozetler ----
+   Hepsi kayıtlardan hesaplanır, ayrıca bir şey saklanmaz; eski kayıtlar da sayılır. */
+const MON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let calOff=0, calSel=null, exSel=null, histAll=false;
+const day0=(t,add=0)=>{const d=new Date(t);return +new Date(d.getFullYear(),d.getMonth(),d.getDate()+add)};
+const monday=(t,wk=0)=>{const d=new Date(t);return day0(t,-((d.getDay()+6)%7)+wk*7)};
+const exOf=n=>EX.find(e=>e[0]===n);
+const setsOf=i=>Array.isArray(i.sets)&&i.sets.length?i.sets.map(s=>[+s[0]||0,+s[1]||0]):+i.reps>0?Array(Math.min(12,Math.max(1,+i.n||1))).fill([+i.kg||0,+i.reps]):[];
+const isTimed=n=>(exOf(n)?.[5]||'').includes('s');
+const best1=i=>isTimed(i.name)?0:Math.max(0,...setsOf(i).map(s=>oneRM(s[0],s[1])||0));
+const liftOf=i=>{if(isTimed(i.name))return 0;const k=(LOAD[i.name]&&LOAD[i.name][3]?2:1)*((exOf(i.name)?.[5]||'').startsWith('e')?2:1);return setsOf(i).reduce((a,s)=>a+s[0]*s[1]*k,0)};
+// elle girilen eski kayıtlarda set sayısı yok: o günün planındaki sayı, o da yoksa 3
+function fillSets(p,l){let d;return l.items.map(i=>{if((Array.isArray(i.sets)&&i.sets.length)||+i.n>0||!(+i.reps>0))return i;d=d||buildWeek({...p,pain:{}},Math.min(12,Math.max(1,+l.week||1))).days.find(x=>x.title===l.title)||{items:[]};return {...i,n:d.items.find(x=>x.name===i.name)?.sets||3};});}
+// takvim haftası başına antrenman; hedef, kaydın yapıldığı gündeki haftalık gün sayısı
+function weekStats(p){
+  const by=new Map();
+  p.logs.forEach(l=>{const t=trDate(l.date);if(!t)return;const k=monday(t),w=by.get(k)||{n:0,goal:p.days};w.n++;if(+l.plan>0)w.goal=+l.plan;by.set(k,w);});
+  const now=monday(Date.now()), ok=k=>{const w=by.get(k);return !!w&&w.n>=w.goal};
+  let cur=0,k=ok(now)?now:monday(now,-1); while(ok(k)){cur++;k=monday(k,-1);}
+  let max=cur; [...by.keys()].filter(ok).forEach(s=>{if(ok(monday(s,-1)))return;let n=0,q=s;while(ok(q)){n++;q=monday(q,1);}max=Math.max(max,n);});
+  const w=by.get(now)||{n:0}; return {by,now,ok,cur,max,n:w.n,goal:+p.days};
+}
+function prList(p){
+  const m={};let count=0;
+  p.logs.forEach(l=>l.items.forEach(i=>{const v=best1(i);if(!v)return;const r=m[i.name];if(!r)m[i.name]={v,date:l.date,kg:Math.max(...setsOf(i).map(s=>s[0])),first:v,n:1};else{r.n++;r.kg=Math.max(r.kg,...setsOf(i).map(s=>s[0]));if(v>r.v){r.v=v;r.date=l.date;count++;}}}));
+  return {list:Object.entries(m).sort((a,b)=>b[1].v-a[1].v),count};
+}
+function badges(p){
+  const n=p.logs.length, st=weekStats(p), pr=prList(p).count, kg=p.logs.reduce((a,l)=>a+fillSets(p,l).reduce((s,i)=>s+liftOf(i),0),0), car=p.logs.reduce((a,l)=>a+(l.cardio?+l.cardio.min||0:0),0);
+  const w=[...st.by.values()].filter(x=>x.n>=x.goal).length;
+  return [[1,'İlk adım','İlk antrenmanını kaydet',n,'1'],[10,'Isındın','10 antrenman',n,'10'],[25,'Alışkanlık','25 antrenman',n,'25'],[50,'Yarım yüz','50 antrenman',n,'50'],[100,'Yüzler kulübü','100 antrenman',n,'100'],
+    [1,'Tam hafta','Bir haftanın bütün antrenmanlarını yap',w,'✓'],[4,'Dört hafta','4 hafta üst üste',st.max,'4h'],[12,'Program bitti','12 hafta üst üste',st.max,'12h'],
+    [1,'İlk rekor','Bir harekette kendini geç',pr,'R1'],[10,'Rekor avcısı','10 rekor',pr,'R10'],
+    [1e4,'10 ton','Toplam 10.000 kg kaldır',kg,'10t'],[1e5,'100 ton','Toplam 100.000 kg kaldır',kg,'100t'],[300,'Sağlam nefes','300 dk kardiyo',car,'300']]
+    .map(([goal,name,how,v,ic])=>({goal,name,how,v:Math.min(v,goal),ic,ok:v>=goal}));
+}
+function newBadges(p,log){const a=badges(p),b=badges({...p,logs:[...p.logs,log]});return b.filter((x,i)=>x.ok&&!a[i].ok);}
+const disc=b=>`<svg class="disc${b.ok?' got':''}" viewBox="0 0 72 72" aria-hidden="true"><circle class="bk" cx="36" cy="36" r="31"/>${b.ok?'':`<circle class="pg" cx="36" cy="36" r="31" pathLength="100" stroke-dasharray="${f2(b.v/b.goal*100)} 100"/>`}${b.ic==='✓'?'<path d="M25 37l8 8 15-17"/>':`<text x="36" y="43" text-anchor="middle" font-size="${b.ic.length>3?17:20}">${b.ic}</text>`}</svg>`;
+const f2=n=>Math.round(n*10)/10, thou=n=>Math.round(n).toLocaleString('tr-TR');
+function streakHtml(p,st){
+  const bars=[...Array(12)].map((_,i)=>{const k=monday(st.now,i-11),w=st.by.get(k),g=w?w.goal:st.goal;return `<i class="${st.ok(k)?'now':w?'past':''}" style="--i:${i};height:${w?Math.max(14,Math.min(1,w.n/g)*100):6}%"></i>`}).join('');
+  const left=st.goal-st.n, kg=p.logs.reduce((a,l)=>a+fillSets(p,l).reduce((s,i)=>s+liftOf(i),0),0);
+  return `<section class="hero"><div class="stk"><b class="big">${st.cur}</b><div><h2>haftalık seri</h2><span class="mut">En uzun: ${st.max} hafta</span></div><div class="dots" aria-label="Bu hafta ${st.n}/${st.goal} antrenman">${[...Array(st.goal)].map((_,i)=>`<i class="${i<st.n?'on':''}" style="--i:${i}"></i>`).join('')}</div></div>
+  <p>${left<=0?'Bu haftanın hedefi tamam. Harika iş!':st.n?`Bu hafta ${left} antrenman kaldı.`:`Bu hafta ${left} antrenman seni bekliyor.`}</p>
+  <div class="weeks" aria-hidden="true">${bars}</div><div class="mut">Son 12 hafta. Sarı: haftanın bütün antrenmanları yapıldı.</div>
+  <div class="hs"><div><span class="big">${p.logs.length}</span><span class="mut">Antrenman</span></div><div><span class="big">${kg>=1e4?num(f2(kg/1000))+' ton':thou(kg)+' kg'}</span><span class="mut">Kaldırılan</span></div><div><span class="big">${prList(p).count}</span><span class="mut">Rekor</span></div></div>
+  <details class="how2"><summary>Seri nasıl sayılıyor?</summary><p>Pazartesiden pazara, profilindeki gün sayısı kadar antrenman yaptığın her hafta seriye eklenir. Dinlenme günleri seriyi bozmaz, içinde bulunduğun hafta da bitene kadar bozmaz.</p></details></section>`;
+}
+const itemLines=l=>l.items.map(i=>esc(`${nmPlain(i.name)}: ${setText(i)||'-'}${i.pain?' (ağrı)':''}`)).concat(l.cardio?[esc(`Kardiyo: ${l.cardio.min} dk, zorluk ${l.cardio.rpe||'-'}`)]:[]).join('<br>');
+function calHtml(p){
+  const n=new Date(), m=new Date(n.getFullYear(),n.getMonth()+calOff,1), Y=m.getFullYear(), M=m.getMonth(), t0=day0(Date.now()), by={};
+  p.logs.forEach(l=>{const t=trDate(l.date);if(t)(by[day0(t)]=by[day0(t)]||[]).push(l)});
+  const lead=(m.getDay()+6)%7, len=new Date(Y,M+1,0).getDate(), plan=WEEKDAYS[p.days]||[]; let c='',cnt=0;
+  for(let d=1;d<=len;d++){const t=+new Date(Y,M,d),l=by[t];if(l)cnt+=l.length;const pl=t>=t0&&!l&&plan.includes(WD[new Date(t).getDay()]);
+    const cls=[l?'did':'',t===t0?'tod':'',pl?'pl':'',t===calSel?'sel':''].join(' ').trim(), lab=`${d} ${MON[M]}${l?', antrenman yapıldı':pl?', antrenman günü':''}`;
+    c+=l?`<button class="${cls}" data-cald="${t}" aria-label="${lab}" aria-pressed="${t===calSel}">${d}</button>`:`<span class="${cls}" aria-label="${lab}">${d}</span>`;}
+  const sel=calSel&&by[calSel];
+  return `<div class="card"><div class="ch"><button data-cal="-1" aria-label="Önceki ay">${svg('<path d="M15 5l-7 7 7 7"/>')}</button><h3>${MON[M]} ${Y}<span class="mut">${cnt} antrenman</span></h3><button data-cal="1" aria-label="Sonraki ay" ${calOff>=0?'disabled':''}>${svg('<path d="M9 5l7 7-7 7"/>')}</button></div>
+  <div class="cal"><b>Pt</b><b>Sa</b><b>Ça</b><b>Pe</b><b>Cu</b><b>Ct</b><b>Pz</b>${'<i></i>'.repeat(lead)}${c}</div>
+  <p class="mut leg"><span class="k did"></span>Yapıldı<span class="k pl"></span>Planlanan gün</p>${sel?`<div class="cdet">${sel.map(l=>`<b>${esc(l.date)}, ${esc(l.title)}</b><p>${itemLines(l)}</p>`).join('')}</div>`:cnt?'<p class="mut">Ayrıntı için sarı bir güne bas.</p>':''}</div>`;
+}
+function musHtml(p,st){
+  const done={}, plan=buildWeek(p,autoWeek(p)).vol;
+  p.logs.filter(l=>{const t=trDate(l.date);return t&&monday(t)===st.now}).forEach(l=>fillSets(p,l).forEach(i=>{const e=exOf(i.name),n=setsOf(i).length;if(e)Object.entries(MUS[e[1]]||{}).forEach(([m,f])=>done[m]=(done[m]||0)+f*n)}));
+  const ks=[...new Set([...Object.keys(plan),...Object.keys(done)])].sort((a,b)=>(plan[b]||0)-(plan[a]||0)); if(!ks.length)return '';
+  const top=Math.max(...ks.map(k=>Math.max(plan[k]||0,done[k]||0)),1);
+  return `<div class="card"><h3>Bu hafta kas başına set</h3><div class="mus two">${ks.map(k=>`<span>${k}</span><span class="t"><u style="width:${(plan[k]||0)/top*100}%"></u><i style="width:${(done[k]||0)/top*100}%"></i></span><b>${num(f2(done[k]||0))}<span class="mut"> / ${num(f2(plan[k]||0))}</span></b>`).join('')}</div><p class="mut">Sarı: yaptığın, gri: haftalık plan. Yardımcı çalışan kaslar yarım set sayılır.</p></div>`;
+}
+function exHtml(p){
+  const by={}; p.logs.forEach(l=>l.items.forEach(i=>{if(exOf(i.name)&&setsOf(i).length)(by[i.name]=by[i.name]||[]).push([l,i])}));
+  const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length); if(!ks.length)return '';
+  if(!by[exSel])exSel=ks.find(k=>best1(by[k][0][1]))||ks[0];
+  const one=by[exSel].some(([,i])=>best1(i)), tm=isTimed(exSel), unit=one?'kg':tm?'sn':'tekrar';
+  const pts=by[exSel].map(([l,i])=>[one?best1(i):Math.max(...setsOf(i).map(s=>s[1])),l.date]).filter(a=>a[0]>0), a=pts.map(x=>x[0]), n=a.length, df=f2(a[n-1]-a[0]);
+  return `<div class="card"><h3>Hareket gelişimi</h3><label class="f">Hareket<select id="exsel">${ks.map(k=>`<option value="${esc(k)}" ${k===exSel?'selected':''}>${esc(nmPlain(k))}</option>`).join('')}</select></label>
+  <div class="exs"><div><span class="big">${num(a[n-1])} ${unit}</span><span class="mut">Son</span></div><div><span class="big">${num(Math.max(...a))} ${unit}</span><span class="mut">En iyi</span></div><div><span class="big">${n>1?(df>0?'+':'')+num(df)+' '+unit:'-'}</span><span class="mut">Başlangıçtan beri</span></div></div>${chart(a,unit,pts.map(x=>x[1]))}
+  <p class="mut">${one?'Değer, setlerinden hesaplanan tahmini tek tekrar maksimumudur (Epley).':tm?'Her antrenmandaki en uzun süre.':'Her antrenmandaki en yüksek tekrar.'}</p></div>`;
+}
+function prHtml(p){
+  const l=prList(p).list; if(!l.length)return '';
+  const row=([n,r])=>`<li>${figBtn(n)}<span><b>${nmPlain(n).split(' / ')[0]}</b><br><span class="mut">En ağır ${num(r.kg)} kg, ${esc(r.date)}</span></span><b class="big">${num(r.v)}<small> kg</small></b></li>`;
+  return `<div class="card"><h3>Kişisel rekorlar</h3><p class="mut">Tahmini tek tekrar maksimumu.</p><ul class="nx prs">${l.slice(0,5).map(row).join('')}</ul>${l.length>5?`<details><summary>Diğer ${l.length-5} hareket</summary><ul class="nx prs">${l.slice(5).map(row).join('')}</ul></details>`:''}</div>`;
+}
+function badgeHtml(p){const b=badges(p),g=b.filter(x=>x.ok).length;const val=x=>x.goal>=1e4?`${thou(x.v)} / ${thou(x.goal)} kg`:`${num(f2(x.v))} / ${x.goal}`;
+  return `<div class="card"><h3>Rozetler <span class="mut">${g}/${b.length}</span></h3><ul class="bdg">${[...b.filter(x=>x.ok),...b.filter(x=>!x.ok)].map((x,i)=>`<li class="${x.ok?'got':''}" style="--i:${i}">${disc(x)}<b>${x.name}</b><span class="mut">${x.how}</span>${x.ok?'<span class="sr">Kazanıldı</span>':`<span class="mut">${val(x)}</span>`}</li>`).join('')}</ul></div>`;}
+function takipHtml(p){
+  const st=weekStats(p), w=p.weights, df=w.length>1?f2(w[w.length-1].kg-w[0].kg):null, ls=p.logs.slice().reverse();
+  return `${streakHtml(p,st)}${calHtml(p)}${musHtml(p,st)}${exHtml(p)}${prHtml(p)}${badgeHtml(p)}
+  <div class="card"><h3>Kilo kaydı${df==null?'':` <span class="mut">${df>0?'+':''}${num(df)} kg değişim</span>`}</h3><form id="wf" class="row"><input name="kg" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Kilo (kg)" aria-label="Kilo (kg)" required><button class="primary">Ekle</button></form>${chart(w.map(x=>+x.kg),'kg',w.map(x=>x.date))}</div>
+  <div class="card"><h3>Antrenman geçmişi (${ls.length})</h3>${ls.length?`<div class="scroll"><table class="stack"><tr class="h"><th>Tarih</th><th>Gün</th><th>Yapılanlar</th></tr>${(histAll?ls:ls.slice(0,5)).map(l=>`<tr><td>${esc(l.date)}</td><td><b>${esc(l.title)}</b></td><td>${itemLines(l)}</td></tr>`).join('')}</table></div><div class="row">${ls.length>5?`<button data-hist="1">${histAll?'Daha az göster':'Hepsini göster'}</button>`:''}<button data-undo="1">Son kaydı sil</button></div>`:'<p class="mut">İlk antrenmanını kaydedince burada görünür.</p>'}</div>`;
+}
 /* ---- Rehberli antrenman ----
    LV: süren antrenman. Her adımda kaydedilir, sayfa kapansa da kaldığı yerden devam eder.
    ph: warm, set, rest, cardio, end. steps: [hareket, set no] sırası. */
@@ -1351,7 +1458,7 @@ function lvRender(){
     LV.t1=LV.t1||Date.now(); const any=it.length||LV.cardio;
     b=`<div class="fin">${any?`<svg class="ok" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path pathLength="1" d="M24 41l11 11 21-23"/></svg><h2 tabindex="-1">Antrenman tamam</h2>`:'<h2 tabindex="-1">Kaydedilecek set yok</h2><p class="mut">Geri dönüp devam edebilir veya bu antrenmanı silebilirsin.</p>'}</div>
     ${any?`<div class="tiles">${lvStat(Math.max(1,Math.round((LV.t1-LV.t0)/6e4))+' dk','Süre')}${LV.log.length?lvStat(LV.log.length,'Set'):''}${vol?lvStat(vol.toLocaleString('tr-TR')+' kg','Toplam kaldırılan'):''}${LV.cardio?lvStat(LV.cardio.min+' dk','Kardiyo'):''}</div>`:''}
-    ${rec.map(r=>`<p class="rec">${svg('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.100L12 16.8 6.6 19.700l1.1-6.100L3.2 9.400l6.1-.8z"/>')}<span>Yeni rekor: <b>${nmPlain(r[0]).split(' / ')[0]}</b>, tahmini en iyi ${num(r[1])} kg</span></p>`).join('')}
+    ${any?lvWeek(p,it):''}${rec.map(r=>`<p class="rec">${svg('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.100L12 16.8 6.6 19.700l1.1-6.100L3.2 9.400l6.1-.8z"/>')}<span>Yeni rekor: <b>${nmPlain(r[0]).split(' / ')[0]}</b>, tahmini en iyi ${num(r[1])} kg</span></p>`).join('')}
     <ul class="nx">${it.map(i=>`<li>${figStill(i.name)}<span><b>${nmPlain(i.name).split(' / ')[0]}</b><br><span class="mut">${setText(i)}${i.pain?`${i.sets.length?'. ':''}Ağrı yaptı, sonraki planlardan çıkarılacak`:''}</span></span></li>`).join('')}</ul>${D.items.length&&any?`<p class="mut">${tr('cool')}: 3-5 dk yavaş yürüyüş, çalışan kaslara 20-30 sn hafif esneme.</p>`:''}<div class="acts">${undo}</div>`;
     f=any?'<button class="primary" data-lvcommit="1">Kaydet ve bitir</button>':'<button data-lvdrop="1">Antrenmanı sil</button>';
   }
@@ -1359,13 +1466,15 @@ function lvRender(){
   $('#live').innerHTML=`<div class="lvh"><button data-lvclose="1" aria-label="Duraklat ve kapat">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button><div class="lvp"><div><b>${dayName(D)}</b><span class="lt mut"></span></div><div class="pr" role="progressbar" aria-label="İlerleme" aria-valuemin="0" aria-valuemax="${tot||1}" aria-valuenow="${tot?n:LV.ph==='end'?1:0}"><i style="width:${tot?n/tot*100:LV.ph==='end'?100:0}%"></i></div></div></div><div class="lvb ${LV.ph}">${LV.note?`<p class="note" role="status">${esc(LV.note)}</p>`:''}${b}</div><div class="lvf">${f}</div>`;
   if(LV.ph==='set')lvPlates(); lvPlay(fig); lvStep(); const h=$('#live h2'); if(h)h.focus({preventScroll:true});
 }
+function lvWeek(p,items){const log={date:LV.date,week:LV.week,title:LV.day.title,items,cardio:LV.cardio,plan:+p.days},st=weekStats({...p,logs:[...p.logs,log]});
+  return `${newBadges(p,log).map(b=>`<div class="nb">${disc(b)}<span><span class="mut">Yeni rozet</span><br><b>${b.name}</b><br><span class="mut">${b.how}</span></span></div>`).join('')}<p><b>Bu hafta ${st.n}/${st.goal} antrenman.</b> ${st.n>=st.goal?`Haftalık hedef tamam, serin ${st.cur} hafta.`:`Hedefe ${st.goal-st.n} antrenman kaldı.`}</p>`;}
 const figStill=n=>{const i=exIdx(n);return i<0?'':`<span class="gl">${FIG.thumb(i)}</span>`};
 // setleri okunur yazar; eski kayıtlarda set ayrıntısı yoktur
 function setText(i){const k=i.sets;if(!Array.isArray(k)||!k.length)return i.reps||i.rpe?`${i.kg?num(i.kg)+' kg, ':''}${i.reps||'-'}, zorluk ${i.rpe||'-'}`:'';return k.map(q=>`${+q[0]?num(+q[0])+' kg x ':''}${+q[1]}`).join(', ');}
-function records(p,items){const best=n=>Math.max(0,...p.logs.flatMap(l=>l.items).filter(i=>i.name===n).map(i=>oneRM(+i.kg,+i.reps)||0));
-  return items.filter(i=>!i.pain).map(i=>[i.name,oneRM(+i.kg,+i.reps)||0,best(i.name)]).filter(a=>a[2]&&a[1]>a[2]);}
-function commitLog(p,log){const rec=records(p,log.items)[0];p.logs.push(log);log.items.filter(x=>x.pain).forEach(x=>p.pain[x.name]=1);
-  return rec?`Yeni rekor! ${nmPlain(rec[0]).split(' / ')[0]}: tahmini en iyi ${num(rec[1])} kg`:'Kaydedildi. Öneriler güncellendi.';}
+function records(p,items){const best=n=>Math.max(0,...p.logs.flatMap(l=>l.items).filter(i=>i.name===n).map(best1));
+  return items.filter(i=>!i.pain).map(i=>[i.name,best1(i),best(i.name)]).filter(a=>a[2]&&a[1]>a[2]);}
+function commitLog(p,log){log.plan=+p.days;const rec=records(p,log.items)[0], nb=newBadges(p,log);p.logs.push(log);log.items.filter(x=>x.pain).forEach(x=>p.pain[x.name]=1);
+  return [rec&&`Yeni rekor! ${nmPlain(rec[0]).split(' / ')[0]}: tahmini en iyi ${num(rec[1])} kg.`,nb.length&&`Yeni rozet: ${nb.map(x=>x.name).join(', ')}.`].filter(Boolean).join(' ')||'Kaydedildi. Öneriler güncellendi.';}
 function liveClick(d,b){
   lvUnlock();
   if(d.lvclose) lvPause();

@@ -5,7 +5,8 @@ Profil bazlı, 12 haftalık antrenman programı çıkaran tek dosyalık web uygu
 **Canlı adres:** https://coderomer38.github.io/kisisel-antrenor/
 
 - Vücut ağırlığı, hibrit ve karma programlar
-- Kilo önerisi, antrenman kaydı ve ilerleme grafikleri
+- Kilo önerisi, antrenman kaydı
+- Haftalık seri, antrenman takvimi, hareket grafikleri, rekorlar ve rozetler
 - Rehberli antrenman modu: set kaydı, otomatik dinlenme sayacı, özet
 - 80 hareketin her biri için animasyonlu anlatım
 - A4 çıktı ve PDF
