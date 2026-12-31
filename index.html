@@ -271,7 +271,7 @@ summary{cursor:pointer}svg.ic{width:24px;height:24px;fill:none;stroke:currentCol
 }
 @media screen and (max-height:500px) and (max-width:1000px){.stage .figb{max-height:56dvh}table.plan:not(.log) tr{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
-</style></head><body>
+</style><script src="ayar.js"></script></head><body>
 <header><div class="top"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#14171c"/><path d="M8 20h24" stroke="#fff" stroke-width="3"/><path d="M13 12v16M27 12v16" style="stroke:var(--pri)" stroke-width="5" stroke-linecap="round"/><path d="M7.5 16v8M32.5 16v8" style="stroke:var(--pri)" stroke-width="3" stroke-linecap="round"/></svg><img alt="" hidden><h1><span class="k">Kişisel </span>Antrenör</h1></div><div id="whobox"></div></div><nav></nav></header><main></main><div id="print"></div><div id="toast" role="status" aria-live="polite"></div><div id="inst" role="region" aria-label="Uygulamayı yükle"></div><dialog id="live" aria-label="Antrenman"></dialog><dialog id="demo" aria-labelledby="demot"></dialog><div id="sheet"><div></div></div><div id="tabbar" role="navigation" aria-label="Ana menü"></div><div id="timer" hidden><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22"/><circle class="v" cx="26" cy="26" r="22" pathLength="100" stroke-dasharray="100"/></svg><span></span><button data-plus="1">+15 sn</button><button data-stop="1">Kapat</button></div>
 <script>
 // [ad, kalıp, seviye, ekipman, zorlanan bölge, birim, teknik ipucu]
@@ -896,8 +896,8 @@ const KEY='pt-v2';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEFSET={names:'both',terms:'tr',dbStep:2,bbStep:2.5,bar:20,sound:true};
 const THEMES={sari:['Sarı','#ffc21a'],turuncu:['Turuncu','#ff9a4d'],yesil:['Yeşil','#5fd07f'],turkuaz:['Turkuaz','#3fd0c4'],mavi:['Mavi','#7db4ff'],pembe:['Pembe','#ff92ba']};
-// open: ücretli paket sınırı. Ticari kullanıma izin veren adrese taşınmadan açma (GitHub Pages izin vermiyor). contact: satış için WhatsApp numarası, 905...
-const SALE={open:false,free:3,contact:'',pub:{"kty":"EC","crv":"P-256","x":"0CQKvbU3WCEXghQ7dQsbSX-MOWCAkULHxZkeU66HJmM","y":"qOZrbHDSgCfFP5sNiPRaWXlP2b-4qjarEb2GNDkNAy4"}};
+// open: ücretli paket sınırı, contact: satış numarası. İkisi de ayar.js'ten gelir.
+const SALE={open:!!window.AYAR?.satis,free:3,contact:window.AYAR?.whatsapp||'',pub:{"kty":"EC","crv":"P-256","x":"0CQKvbU3WCEXghQ7dQsbSX-MOWCAkULHxZkeU66HJmM","y":"qOZrbHDSgCfFP5sNiPRaWXlP2b-4qjarEb2GNDkNAy4"}};
 const phone=v=>{let t=String(v??'').replace(/\D/g,'');if(t.startsWith('00'))t=t.slice(2);else if(/^05\d{9}$/.test(t))t='9'+t;else if(/^5\d{9}$/.test(t))t='90'+t;return /^[1-9]\d{9,14}$/.test(t)?t:''};
 const okDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))?v:'';
 const txt=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
@@ -1040,6 +1040,7 @@ function render(){
   if(msg){toast(msg,/okunamadı|girmedin/.test(msg));msg='';}
   $('#whobox').innerHTML=p&&!draft&&!inc&&tab!=='antrenor'?`<select id="who" aria-label="Profil seç">${S.profiles.map(x=>`<option value="${x.id}" ${x.id===S.cur?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'';
   applyBrand(p);
+  h+=moveHtml();
   if(inc){m.innerHTML=h+incHtml();return;}
   if(!p&&!draft&&!['hareket','rehber','ayar','antrenor'].includes(tab)) h+=emptyHtml();
   if(!p&&!['profil','hareket','rehber','ayar','antrenor'].includes(tab)){m.innerHTML=h;return;}
@@ -1375,7 +1376,7 @@ let inc=null, lic={ok:false};
 const enc=o=>{let s='';new TextEncoder().encode(JSON.stringify(o)).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const bytes=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const dec=t=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes(t)));
-const linkOf=(k,o)=>location.href.split(/[?#]/)[0]+`#${k}=`+enc(o);
+const linkOf=(k,o)=>(window.AYAR?.eski?AYAR.adres:location.href.split(/[?#]/)[0])+`#${k}=`+enc(o);
 const trD=s=>s.split('-').reverse().join('.');
 const first=p=>p.name.split(' ')[0];
 const money=n=>`${thou(n)} TL`;
@@ -1444,7 +1445,7 @@ function openLink(text){
   }catch(_){inc=null;msg='Link okunamadı. Tamamını kopyaladığından emin ol.';}
   return true;
 }
-function readHash(){if(!/^#[prk]=/.test(location.hash))return;const h=location.hash;history.replaceState(null,'',location.pathname+location.search);openLink(h);render();window.scrollTo(0,0);}
+function readHash(){if(!/^#[prk]=/.test(location.hash))return;if(NEW&&!/^#r=/.test(location.hash)&&!S.profiles.length){location.replace(NEW+location.hash);return;}const h=location.hash;history.replaceState(null,'',location.pathname+location.search);openLink(h);render();window.scrollTo(0,0);}
 const screenQs=d=>`${SCREEN.map((q,i)=>`<label class="q"><input type="checkbox" name="screen" value="${i}" ${d.screen[i]?'checked':''}><span>${q}</span></label>`).join('')}<label class="q"><input type="checkbox" name="pregnant" ${d.pregnant?'checked':''}><span>Hamileyim veya son 6 ayda doğum yaptım</span></label><p class="mut">Cevabın "evet" ise kutuyu işaretle.</p><label class="q"><input type="checkbox" name="cleared" ${d.cleared?'checked':''}><span><b>Doktor onayı aldım</b> (yukarıda işaret varsa gerekli)</span></label>`;
 function incHtml(){
   if(inc.k==='r'){const p=S.profiles.find(x=>x.id===inc.id), l=inc.r.logs, pn=inc.r.pain.filter(n=>!p.pain[n]);
@@ -1518,6 +1519,7 @@ function setLogo(f){const u=URL.createObjectURL(f), i=new Image();const bad=()=>
 function readBrand(){const f=$('#brf');if(!f)return;const d=new FormData(f);S.coach=cleanCoach({...S.coach,n:d.get('n'),t:d.get('t'),w:d.get('w'),r:d.get('r')});}
 function coachClick(d){
   const P=id=>S.profiles.find(p=>p.id===id);
+  if(d.move){moveTo=window.open(NEW+(S.profiles.length?'?tasi=1':''),'_blank');return true;}
   if(d.wa){sendClick(d.wa);return true;}
   if(d.copy){sendClick(d.copy,true);return true;}
   if(d.logo){$('#lgf').click();return true;}
@@ -1708,6 +1710,18 @@ window.addEventListener('appinstalled',()=>{installEvt=null;hideInstall(true);to
 setTimeout(offerInstall,5000);
 if('serviceWorker' in navigator&&/^http/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
 week=autoWeek(cur()); if(cur()) tab='plan';
+/* Adres değişikliği: eski sayfa yenisini açar, yeni sayfa hazır olunca kayıtları yalnızca o pencereye yollar. */
+const NEW=window.AYAR?.eski?AYAR.adres:'', OLD='https://coderomer38.github.io';
+let moveTo=null;
+function moveHtml(){return NEW?`<div class="card"><h3>Uygulama yeni adresine taşındı</h3><p>${S.profiles.length?'Kayıtların bu adreste duruyor. Düğmeye basınca yeni adres açılır ve kayıtların oraya kopyalanır.':'Bundan sonra yeni adresi kullan ve ana ekranına onu ekle.'}</p><div class="row"><button class="primary" data-move="1">${S.profiles.length?'Kayıtlarımla yeni adrese geç':'Yeni adresi aç'}</button></div><p class="mut">Olmazsa Profil sekmesinden yedek alıp yeni adreste yükle.</p></div>`:'';}
+window.addEventListener('message',e=>{
+  if(NEW&&moveTo&&e.source===moveTo&&e.origin===new URL(NEW).origin&&e.data==='tasima-hazir'){moveTo.postMessage({tasima:JSON.stringify(S)},e.origin);return;}
+  if(!NEW&&e.origin===OLD&&e.source===window.opener&&typeof e.data?.tasima==='string'){try{const r=JSON.parse(e.data.tasima);if(!Array.isArray(r.profiles))return;
+    let n=0;r.profiles.map(clean).forEach(p=>{const x=S.profiles.find(q=>q.id===p.id);if(!x){S.profiles.push(p);n++;}else if(p.logs.length>x.logs.length){S.profiles[S.profiles.indexOf(x)]=p;n++;}});
+    if(!cur())S.cur=S.profiles.some(p=>p.id===r.cur)?r.cur:S.profiles[0]?.id||null; if(r.coach&&!S.coach.n){S.coach=cleanCoach(r.coach);loadLic();}
+    if(n&&S.profiles.length===n)S.set=cleanSet(r.set); save();week=autoWeek(cur());openDays=null;if(cur())tab='plan';msg=!storageOk?'Kayıtlar okunamadı: bu tarayıcı veri saklamıyor.':n?`${n} profil taşındı. Uygulamayı buradan ana ekranına ekle.`:'Kayıtların zaten burada.';history.replaceState(null,'',location.pathname);render();}catch(_){}}
+});
+if(!NEW&&/[?&]tasi=1/.test(location.search)&&window.opener) window.opener.postMessage('tasima-hazir',OLD);
 window.addEventListener('hashchange',readHash);
 render();
 readHash();
