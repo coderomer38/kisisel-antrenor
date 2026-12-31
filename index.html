@@ -1084,6 +1084,8 @@ function autoWeek(p){ if(!p||!p.start) return 1; const n=Math.floor((Date.parse(
 function save(){const t=JSON.stringify(S);
   try{localStorage.setItem(KEY,t);storageOk=true}
   catch(e){try{localStorage.removeItem(LASTKEY);localStorage.removeItem(LASTKEY+'-gun');localStorage.setItem(KEY,t);storageOk=true}catch(_){storageOk=false}}}
+// silinen profil günlük yedekte kalmasın; kalan profillerin yedeği sonraki açılışta yeniden alınır
+function dropBackup(){try{[LASTKEY,LASTKEY+'-gun',KEY+'-bozuk'].forEach(k=>localStorage.removeItem(k))}catch(_){}}
 // dışarıdan gelen veriyi güvenli sınırlara çeker
 function clean(raw){
   const d=blank(), p=Object.assign(d,raw||{});
@@ -1423,7 +1425,7 @@ document.addEventListener('click',e=>{
   else if(d.new){draft=blank();tab='profil';}
   else if(d.edit){tab='profil';S.cur=d.edit;draft=JSON.parse(JSON.stringify(cur()));save();}
   else if(d.cancel){draft=null;inc=null;}
-  else if(d.del){ if(armed!=='del'){armed='del';b.textContent='Emin misin? Tekrar bas';return;} armed=null;S.profiles=S.profiles.filter(p=>p.id!==d.del);S.cur=S.profiles[0]?.id||null;draft=null;save();}
+  else if(d.del){ if(armed!=='del'){armed='del';b.textContent='Emin misin? Tekrar bas';return;} armed=null;S.profiles=S.profiles.filter(p=>p.id!==d.del);S.cur=S.profiles[0]?.id||null;draft=null;save();dropBackup();}
   else if(d.export){const t=$('#bk');t.value=JSON.stringify(S);t.select();try{const fl=new File([t.value],'antrenor-yedek.json',{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl]}).catch(()=>{});return;}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.value],{type:'application/json'}));a.download='antrenor-yedek.json';a.click()}catch(_){}return;}
   else if(d.import){if(openLink($('#bk').value)){render();window.scrollTo(0,0);return;}try{const r=JSON.parse($('#bk').value);if(!Array.isArray(r.profiles))throw 0;r.profiles.map(clean).forEach(n=>{const i=S.profiles.findIndex(p=>p.id===n.id);i<0?S.profiles.push(n):S.profiles[i]=n});S.cur=S.cur||S.profiles[0]?.id||null;if(r.coach&&!S.coach.n){S.coach=cleanCoach(r.coach);loadLic();}save();msg='Yedek yüklendi.';}catch(_){msg='Yedek metni okunamadı.';}}
   else if(d.unpain){delete cur().pain[d.unpain];save();}
