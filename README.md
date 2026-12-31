@@ -10,9 +10,12 @@ Profil bazlı, 12 haftalık antrenman programı çıkaran tek dosyalık web uygu
 - Rehberli antrenman modu: set kaydı, otomatik dinlenme sayacı, özet
 - 80 hareketin her biri için animasyonlu anlatım
 - A4 çıktı ve PDF
+- Antrenör paneli: öğrenci listesi, ödeme takibi, marka adı, renk ve logo
+- Programı öğrenciye WhatsApp linkiyle gönderme, öğrenciden rapor alma
 - Türkçe veya orijinal hareket adları
 
 Veriler yalnızca kullanılan cihazın tarayıcısında saklanır, hiçbir sunucuya gönderilmez.
+Program ve rapor linkleri bilgiyi linkin # bölümünde taşır, linki alan herkes içindekileri görebilir.
 Başka cihaza geçerken uygulamadaki "Yedek al" düğmesini kullan.
 
 Genel fitness aracıdır, tıbbi tavsiye yerine geçmez.
