@@ -111,7 +111,7 @@ summary{cursor:pointer}svg.ic{width:24px;height:24px;fill:none;stroke:currentCol
 @font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+2013-2026,U+20BA,U+2212}
 @font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap;unicode-range:U+11E-11F,U+130,U+15E-15F}
 @media screen{
-  :root{--bg:#eceff2;--card:#fff;--ink:#14171c;--mut:#59606c;--line:#dde1e7;--soft:#f3f5f7;--acc:#0f4fbf;--pri:#ffc21a;--onpri:#14171c;--hero:#171a20;--ok:#1c7c45;--tint:#fff5d6;--ease:cubic-bezier(.2,.8,.2,1);--shadow:0 1px 2px rgba(20,23,28,.05),0 6px 20px rgba(20,23,28,.05)}
+  :root{color-scheme:light dark;--bg:#eceff2;--card:#fff;--ink:#14171c;--mut:#59606c;--line:#dde1e7;--soft:#f3f5f7;--acc:#0f4fbf;--pri:#ffc21a;--onpri:#14171c;--hero:#171a20;--ok:#1c7c45;--tint:#fff5d6;--ease:cubic-bezier(.2,.8,.2,1);--shadow:0 1px 2px rgba(20,23,28,.05),0 6px 20px rgba(20,23,28,.05)}
   html{scrollbar-color:var(--line) transparent}
   body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   h1,h2,h3,.big{font-stretch:112%;font-weight:750;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
@@ -291,6 +291,12 @@ summary{cursor:pointer}svg.ic{width:24px;height:24px;fill:none;stroke:currentCol
   #timer,#inst{left:var(--l);right:var(--r);width:auto;max-width:560px;margin:auto;bottom:calc(var(--bar) + var(--b) + 10px)}
 }
 @media screen and (max-height:500px) and (max-width:1000px){.stage .figb{max-height:56dvh}table.plan:not(.log) tr{grid-template-columns:repeat(3,1fr)}}
+/* Dokunmatik ekran: yazıya dokununca Google arama paneli veya seçim tutamaçları açılmasın. Yazı alanlarında seçim ve kopyalama serbest. */
+@media screen and (pointer:coarse){
+  html{overscroll-behavior-y:contain;touch-action:manipulation}
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style></head><body>
 <header><div class="top"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#14171c"/><path d="M8 20h24" stroke="#fff" stroke-width="3"/><path d="M13 12v16M27 12v16" style="stroke:var(--pri)" stroke-width="5" stroke-linecap="round"/><path d="M7.5 16v8M32.5 16v8" style="stroke:var(--pri)" stroke-width="3" stroke-linecap="round"/></svg><img alt="" hidden><h1><span class="k">Kişisel </span>Antrenör</h1></div><div id="whobox"></div></div><nav></nav></header><main></main><div id="print"></div><div id="toast" role="status" aria-live="polite"></div><div id="inst" role="region" aria-label="Uygulamayı yükle"></div><dialog id="live" aria-label="Antrenman"></dialog><dialog id="demo" aria-labelledby="demot"></dialog><div id="sheet"><div></div></div><div id="tabbar" role="navigation" aria-label="Ana menü"></div><div id="timer" hidden><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22"/><circle class="v" cx="26" cy="26" r="22" pathLength="100" stroke-dasharray="100"/></svg><span></span><button data-plus="1">+15 sn</button><button data-stop="1">Kapat</button></div>
@@ -1292,7 +1298,7 @@ profil(){
   const d=draft;
   let h=!S.profiles.length?'<div hidden>':'<div class="card"><h2>Profiller</h2><div class="row">'+S.profiles.map(p=>`<button data-edit="${p.id}" class="${p.id===S.cur?'on':''}">${esc(p.name)}</button>`).join('')+'<button data-new="1">+ Yeni profil</button></div>';
   h+='</div>';
-  if(d) h+=`<form id="pf">
+  if(d) h+=`<form id="pf" autocomplete="off">
   <div class="card"><h3>1. Kişi</h3><div class="grid">${field('Ad','name',d.name,'text','required maxlength="40"')}${field('Yaş (13-95)','age',d.age,'number','min="13" max="95" required')}${sel('Cinsiyet','sex',['Kadın','Erkek'],d.sex)}${field('Boy (cm)','height',d.height,'number','min="120" max="230" required')}${field('Kilo (kg)','weight',d.weight,'number','min="30" max="300" step="0.1" required')}</div></div>
   ${S.coach.on&&!d.k?`<div class="card"><h3>Öğrenci takibi</h3><div class="grid">${field('Öğrencinin WhatsApp numarası','cw',d.c.w,'tel','placeholder="05xx xxx xx xx"')}${field('Aylık ücret (TL)','cfee',d.c.fee||'','number','min="0" max="1000000"')}${field('Sonraki ödeme günü','cuntil',d.c.until,'date')}</div><p class="mut">Bu üç bilgi öğrenciye gönderilen linkte yer almaz.</p></div>`:''}
   <div class="card"><h3>2. Hedef ve düzen</h3><div class="grid">${sel('Deneyim','exp',['Yeni başlıyorum','Orta (6+ ay düzenli)','İleri (2+ yıl)'],d.exp)}${sel('Ana hedef','goal',Object.keys(GOALS),d.goal)}${sel('Program tipi','mode',MODES,d.mode)}${sel('Haftada gün','days',[2,3,4,5,6],d.days)}${sel('Seans süresi (dk)','minutes',[30,45,60,75,90],d.minutes)}${sel('Kardiyo tercihi','cardio',['Yürüyüş','Koşu','Bisiklet','Yüzme'],d.cardio)}</div>
@@ -1320,7 +1326,7 @@ kayit(p){
   const days=r.days.map((d,i)=>[d,i]);
   if(window.logDay==null||window.logDay>=days.length) window.logDay=nextDay(r.days);
   const d=r.days[window.logDay];
-  let h=`<div class="card grid">${weekSelect()}<label class="f">Gün<select id="logday">${days.map(([x,i])=>`<option value="${i}" ${i===window.logDay?'selected':''}>${x.weekday}: ${dayName(x)}</option>`).join('')}</select></label></div><form id="lf" data-k="${esc([p.id,week,window.logDay,...d.items.map(x=>x.name)].join('|'))}"><div class="card">`;
+  let h=`<div class="card grid">${weekSelect()}<label class="f">Gün<select id="logday">${days.map(([x,i])=>`<option value="${i}" ${i===window.logDay?'selected':''}>${x.weekday}: ${dayName(x)}</option>`).join('')}</select></label></div><form id="lf" autocomplete="off" data-k="${esc([p.id,week,window.logDay,...d.items.map(x=>x.name)].join('|'))}"><div class="card">`;
   if(d.items.length){
     h+=`<div class="scroll"><table class="plan log"><tr><th>${tr('ex')}</th><th>Plan</th><th>Kg</th><th>En az tekrar/sn</th><th>Zorluk 1-10</th><th>Ağrı yaptı</th></tr>`;
     h+=d.items.map((x,i)=>{const l=loadFor(p,x,r.wi,S.set);return `<tr><td data-l="${tr('ex')}"><div class="exn">${figBtn(x.name)}<b>${nm(x.name)}</b></div></td><td data-l="Plan"><span>${x.sets} x ${repText(x)}, ${comma(loadText(p,x,r.wi,S.set))}</span> <button type="button" class="small" data-timer="${x.rest}">${x.rest} sn dinlen</button></td><td data-l="Kg"><input name="kg${i}" type="number" inputmode="decimal" step="0.5" min="0" max="600" placeholder="${l&&l.kg?l.kg:''}"></td><td data-l="Tekrar/sn"><input name="reps${i}" type="number" inputmode="numeric" min="0" max="999"></td><td data-l="Zorluk"><input name="rpe${i}" type="number" inputmode="numeric" min="1" max="10"></td><td data-l="Ağrı yaptı"><label><input type="checkbox" name="pain${i}"><span class="phone">Ağrı yaptı</span></label></td></tr>`}).join('');
@@ -1943,6 +1949,8 @@ function suggestDay(r,done){const n=nextDay(r.days);let i=done.findIndex((x,k)=>
 const today=()=>new Date().toLocaleDateString('tr-TR');
 document.addEventListener('input',e=>{const f=e.target.closest('#lf');if(f)saveLogDraft(f);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+// uzun basınca resim ve düğmelerde tarayıcı menüsü açılmasın; yazı alanı ve bağlantılar serbest
+document.addEventListener('contextmenu',e=>{if(matchMedia('(pointer:coarse)').matches&&!e.target.closest('input,textarea,select,a'))e.preventDefault();});
 $('#demo').addEventListener('close',closeDemo);
 $('#live').addEventListener('cancel',e=>{e.preventDefault();lvPause();});
 $('#live').addEventListener('close',()=>{if(lvTick)closeLive();});
