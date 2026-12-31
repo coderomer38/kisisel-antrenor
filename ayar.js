@@ -8,3 +8,5 @@ AYAR.eski = !!AYAR.adres && location.hostname.endsWith('.github.io');
 // Android paketi her açılışta adrese magaza=1 ekler. Web sürümünü etkilememesi için yalnızca o sekmede hatırlanır.
 AYAR.magaza = /[?&]magaza=1\b/.test(location.search);
 try { if (AYAR.magaza) sessionStorage.setItem('magaza', '1'); else AYAR.magaza = sessionStorage.getItem('magaza') === '1'; } catch (_) {}
+// Hesap sunucusu (Supabase, Frankfurt). Bu anahtar herkese açıktır, veriyi tablolardaki erişim kuralları korur.
+AYAR.sb = AYAR.eski ? null : { url: 'https://efgdlqnrsicxodujkrkk.supabase.co', key: 'sb_publishable_eRMEPQ0bBLB2YPmox2_0fQ_V3ng4aTo' };

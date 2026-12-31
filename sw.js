@@ -1,6 +1,6 @@
 // Dosya listesi değişince sürümü artır.
-const PREFIX = 'antrenor-', CACHE = PREFIX + 'v4';
-const FILES = ['./', 'ayar.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/archivo-latin.woff2', 'fonts/archivo-latin-ext.woff2'];
+const PREFIX = 'antrenor-', CACHE = PREFIX + 'v5';
+const FILES = ['./', 'ayar.js', 'hesap.js', 'supabase.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/archivo-latin.woff2', 'fonts/archivo-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
