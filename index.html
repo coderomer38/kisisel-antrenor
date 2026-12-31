@@ -897,7 +897,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const DEFSET={names:'both',terms:'tr',dbStep:2,bbStep:2.5,bar:20,sound:true};
 const THEMES={sari:['Sarı','#ffc21a'],turuncu:['Turuncu','#ff9a4d'],yesil:['Yeşil','#5fd07f'],turkuaz:['Turkuaz','#3fd0c4'],mavi:['Mavi','#7db4ff'],pembe:['Pembe','#ff92ba']};
 // open: ücretli paket sınırı, contact: satış numarası. İkisi de ayar.js'ten gelir.
-const SALE={open:!!window.AYAR?.satis,free:3,contact:window.AYAR?.whatsapp||'',pub:{"kty":"EC","crv":"P-256","x":"0CQKvbU3WCEXghQ7dQsbSX-MOWCAkULHxZkeU66HJmM","y":"qOZrbHDSgCfFP5sNiPRaWXlP2b-4qjarEb2GNDkNAy4"}};
+const SALE={open:!!window.AYAR?.satis,free:3,contact:window.AYAR?.magaza?'':window.AYAR?.whatsapp||'',pub:{"kty":"EC","crv":"P-256","x":"0CQKvbU3WCEXghQ7dQsbSX-MOWCAkULHxZkeU66HJmM","y":"qOZrbHDSgCfFP5sNiPRaWXlP2b-4qjarEb2GNDkNAy4"}};
 const phone=v=>{let t=String(v??'').replace(/\D/g,'');if(t.startsWith('00'))t=t.slice(2);else if(/^05\d{9}$/.test(t))t='9'+t;else if(/^5\d{9}$/.test(t))t='90'+t;return /^[1-9]\d{9,14}$/.test(t)?t:''};
 const okDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))?v:'';
 const txt=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
@@ -1008,7 +1008,7 @@ function offerInstall(){
 const BAR={plan:'Program',kayit:'Kayıt',takip:'İlerleme',profil:'Profil'};
 const LOGKEY='pt-v2-log';
 let openDays=null, installEvt=null, shown='';
-const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const installed=()=>!!window.AYAR?.magaza||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const WD=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 // bugünün antrenmanı, yoksa haftanın sıradaki günü
 function nextDay(days){const t=(new Date().getDay()+6)%7; const i=days.findIndex(d=>(WD.indexOf(d.weekday)+6)%7>=t); return i<0?0:i;}
@@ -1143,7 +1143,7 @@ ayar(){
   <label class="f">Barbell artış adımı (kg)${o('bbStep',s.bbStep,[[2.5,2.5],[5,5],[1,1]])}</label>
   <label class="f">Dambıl artış adımı (kg)${o('dbStep',s.dbStep,[[2,2],[2.5,2.5],[1,1],[5,5]])}</label>
   <label class="f">Dinlenme bitince ses${o('sound',s.sound?1:0,[[1,'Açık'],[0,'Kapalı']])}</label></div>
-  <h3 style="margin-top:14px">Terim sözlüğü</h3><table class="stack"><tr class="h"><th>Orijinal</th><th>Anlamı</th></tr>${[['Set','Art arda yapılan tekrar grubu'],['Rep','Tekrar'],['RIR','Set sonunda yedekte kalan tekrar'],['RPE','1-10 arası zorluk puanı'],['1RM','Tek tekrarda kaldırabildiğin en yüksek ağırlık'],['Deload','Toparlanma için hafif hafta'],['Full Body','Tüm vücut günü'],['Upper / Lower','Üst / alt vücut günü'],['Zone 2','Konuşabildiğin rahat kardiyo temposu'],['Interval','Zorlu ve rahat bölümlerin dönüşümlü kardiyosu'],['Warm-up / Cool-down','Isınma / soğuma']].map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td></tr>`).join('')}</table></div>${installHtml()}`;
+  <h3 style="margin-top:14px">Terim sözlüğü</h3><table class="stack"><tr class="h"><th>Orijinal</th><th>Anlamı</th></tr>${[['Set','Art arda yapılan tekrar grubu'],['Rep','Tekrar'],['RIR','Set sonunda yedekte kalan tekrar'],['RPE','1-10 arası zorluk puanı'],['1RM','Tek tekrarda kaldırabildiğin en yüksek ağırlık'],['Deload','Toparlanma için hafif hafta'],['Full Body','Tüm vücut günü'],['Upper / Lower','Üst / alt vücut günü'],['Zone 2','Konuşabildiğin rahat kardiyo temposu'],['Interval','Zorlu ve rahat bölümlerin dönüşümlü kardiyosu'],['Warm-up / Cool-down','Isınma / soğuma']].map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td></tr>`).join('')}</table>${GIZ}</div>${installHtml()}`;
 },
 yazdir(p){
   return `<div class="card"><h2>A4 çıktı</h2><div class="row">${weekSelect()}</div><div class="checks">${[['one','Seçili haftanın programı (boş kayıt kutularıyla)',1],['all','12 haftanın tamamı',0],['food','Beslenme özeti',0],['guide','Rehber ve güvenlik',1]].map(([k,v,c])=>`<label><input type="checkbox" class="po" value="${k}" ${c?'checked':''}>${v}</label>`).join('')}</div><p><button class="primary" data-print="1">Yazdır / PDF kaydet</button></p><p class="mut">Yazdırma penceresinde: kağıt A4, yön dikey, ölçek %100. Düğme bir şey yapmazsa sayfayı Chrome, Edge veya Safari'de aç.</p></div>`;
@@ -1160,13 +1160,15 @@ function nutritionHtml(p){
   if(n.blocked) return `<div class="card"><h2>Beslenme</h2><p>${n.blocked}</p></div>`;
   return `<div class="card"><h2>Beslenme özeti: ${esc(p.name)}</h2><table class="stack"><tr><th>Günlük enerji (tahmin)</th><td>${n.kcal[0]===n.kcal[1]?n.kcal[0]:n.kcal.join(' - ')} kcal. ${n.note}</td></tr><tr><th>Günlük protein</th><td>${n.protein.join(' - ')} g (1,4-2,0 g/kg, ISSN). 3-5 öğüne böl.</td></tr><tr><th>Beden kitle indeksi</th><td>${n.bmi} (kaslı kişilerde yanıltabilir)</td></tr><tr><th>Tabak düzeni</th><td>Yarısı sebze ve meyve, dörtte biri protein, dörtte biri tam tahıl; yanında az miktarda sağlıklı yağ.</td></tr><tr><th>Su</th><td>Gün içine yay; idrar rengi açık sarı olmalı. Sıcakta ve uzun antrenmanda artır.</td></tr><tr><th>Uyku</th><td>Yetişkinler için gecede en az 7 saat.</td></tr></table><p class="mut">Enerji değeri Mifflin-St Jeor formülü ve aktivite katsayısıyla yapılan kaba bir tahmindir; kişiden kişiye birkaç yüz kcal fark edebilir. 2-3 haftalık kilo seyrine göre ayarlanır. Böbrek hastalığı veya yeme bozukluğu öyküsü varsa bu sayıları kullanma, uzmana danış.</p></div>`;
 }
+const GIZ=/^http/.test(location.protocol)?'<p><a href="gizlilik">Gizlilik politikası</a></p>':'';
 function guideHtml(){return `<div class="card"><h2>Rehber ve güvenlik</h2>
 <h3>Zorluk ölçüsü</h3><p>RIR = setin sonunda yapabileceğin fazladan tekrar sayısı. RIR 2 = iki tekrar daha yapabilirdin.</p>
 <h3>Nasıl ilerlenir</h3><p>Aynı ağırlıkla tekrar aralığının üst sınırına rahatça ulaşınca ağırlığı küçük bir adım artır. Vücut ağırlığında daha zor varyasyona geç. 4., 8. ve 12. haftalar hafiftir. 12 hafta bitince seviye testini tekrarla ve 1. haftadan başla.</p>
 <h3>Ağırlık güvenliği</h3><p>Barbell squat ve bench press'te emniyet kolları veya gözcü kullan. Yeni bir hareketi önce hafif yükle ve mümkünse bir eğitmene göstererek öğren.</p>
 <h3>Hemen dur ve yardım al</h3><p>Göğüs ağrısı veya baskısı, bayılma hissi, alışılmadık nefes darlığı, çarpıntı, ani şiddetli baş ağrısı (acil: 112). Keskin eklem ağrısında hareketi bırak. Ateşliyken antrenman yapma.</p>
 <h3>Bilgilerin nerede</h3><p>Profilin ve kayıtların bu cihazın tarayıcısında saklanır, bir sunucuya gönderilmez. Bir linkle program veya rapor gönderdiğinde içindeki bilgiler o linkin kendisinde taşınır ve linki alan herkes görebilir. Bilgilerini silmek için Profiller sekmesinde "Profili sil"e bas.</p>
-<h3>Kaynaklar</h3><p class="mut">WHO Fiziksel Aktivite Rehberi (2020); ACSM Direnç Antrenmanı Görüş Bildirisi (2026); ISSN Protein Görüş Bildirisi (2017); PAR-Q+ (2025). Set, süre ve ilerleme kuralları bu kaynaklardan yola çıkan uygulama tercihleridir; bu program tıbbi tavsiye veya yüz yüze eğitmen yerine geçmez.</p></div>`}
+<h3>Kaynaklar</h3><p class="mut">WHO Fiziksel Aktivite Rehberi (2020); ACSM Direnç Antrenmanı Görüş Bildirisi (2026); ISSN Protein Görüş Bildirisi (2017); PAR-Q+ (2025). Set, süre ve ilerleme kuralları bu kaynaklardan yola çıkan uygulama tercihleridir; bu program tıbbi tavsiye veya yüz yüze eğitmen yerine geçmez.</p>
+<h3>Tıbbi uyarı</h3><p>Bu uygulama tıbbi cihaz değildir; hiçbir hastalığı teşhis, tedavi veya önleme amacı taşımaz. Egzersize başlamadan önce ve sağlığınla ilgili kararlarda doktoruna danış.</p>${GIZ}</div>`}
 function buildPrint(){
   const p=cur(); if(!p) return;
   const sel=[...document.querySelectorAll('.po:checked')].map(x=>x.value);

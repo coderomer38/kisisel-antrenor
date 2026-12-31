@@ -4,3 +4,7 @@ window.AYAR = { whatsapp: '905511901939', adres: 'https://kisisel-antrenor.pages
 // Ücretli paket ve fiyatlar GitHub Pages'te kapalı kalır, orada ticari kullanım yasak.
 AYAR.satis = !!(AYAR.whatsapp && AYAR.adres && location.origin === new URL(AYAR.adres).origin);
 AYAR.eski = !!AYAR.adres && location.hostname.endsWith('.github.io');
+// Google Play sürümü. Play kuralları gereği orada satış düğmesi ve satış numarası gösterilmez.
+// Android paketi her açılışta adrese magaza=1 ekler. Web sürümünü etkilememesi için yalnızca o sekmede hatırlanır.
+AYAR.magaza = /[?&]magaza=1\b/.test(location.search);
+try { if (AYAR.magaza) sessionStorage.setItem('magaza', '1'); else AYAR.magaza = sessionStorage.getItem('magaza') === '1'; } catch (_) {}

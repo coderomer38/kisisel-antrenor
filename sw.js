@@ -1,5 +1,5 @@
 // Dosya listesi değişince sürümü artır.
-const PREFIX = 'antrenor-', CACHE = PREFIX + 'v2';
+const PREFIX = 'antrenor-', CACHE = PREFIX + 'v3';
 const FILES = ['./', 'ayar.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/archivo-latin.woff2', 'fonts/archivo-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
@@ -33,6 +33,9 @@ async function page(e) {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  if (e.request.mode === 'navigate') e.respondWith(page(e));
+  if (e.request.mode === 'navigate') {
+    // Yalnızca uygulamanın kendisi. Tanıtım ve gizlilik sayfaları uygulamanın çevrimdışı kopyasının üstüne yazmasın.
+    if (new URL(e.request.url).pathname.replace(/index\.html$/, '') === new URL('./', self.location).pathname) e.respondWith(page(e));
+  }
   else e.respondWith(caches.open(CACHE).then(c => c.match(e.request)).then(r => r || fetch(e.request)));
 });
