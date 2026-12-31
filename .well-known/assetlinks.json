@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.kisiselantrenor.app",
+    "sha256_cert_fingerprints": ["A7:14:7A:7A:72:CF:E6:0A:FF:22:8D:40:9B:A6:E2:38:34:C5:1C:C3:BE:39:5F:32:54:6F:D2:3B:57:3C:24:1A"]
+  }
+}]
