@@ -10,7 +10,9 @@ Profil bazlı, 12 haftalık antrenman programı çıkaran tek dosyalık web uygu
 - Rehberli antrenman modu: set kaydı, otomatik dinlenme sayacı, özet
 - 80 hareketin her biri için insan figürlü, çalışan kası gösteren animasyon (canvas)
 - A4 çıktı ve PDF
-- İlk açılışta antrenör veya öğrenci görünümü seçimi, menüden geçiş
+- Giriş ekranı: antrenör veya öğrenci hesabı; çıkış Hesabım ekranının üstünde
+- Öğrencide Bugün, Program, İlerleme, Hesabım; antrenörde Öğrenciler, Ödemeler, Hareketler, Hesabım
+- Telefonun geri tuşu sayfaları ve form adımlarını sırayla geri alır
 - Antrenör paneli: öğrenci listesi, ödeme takibi, marka adı, renk ve logo
 - Programı öğrenciye WhatsApp linkiyle gönderme, öğrenciden rapor alma
 - Türkçe veya orijinal hareket adları

@@ -16,7 +16,16 @@ window.HS = (() => {
   const hash = t => { let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const x = t.charCodeAt(i); a = (a * 33) ^ x; b = (b * 31) ^ x; } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + t.length; };
   const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement?.tagName) || !!el('#live')?.open || !!el('#demo')?.open;
   const mesgul = () => !!draft || !!inc || !!el('#live')?.open;
-  const draw = () => { if (tab === 'hesap' && !inc) render(); };
+  // Hesap ekranları yeniden çizilirken formda yazılanlar korunur
+  const acc = () => !inc && ['hesap', 'giris', 'hesapbilgi', 'cikis'].includes(yer());
+  let drawn = '';
+  const draw = () => {
+    if (!acc()) return;
+    const f = el('#hsf'), old = f && drawn === yer() + view ? [...f.elements].filter(e => e.name).map(e => [e.name, e.type === 'checkbox' ? e.checked : e.value]) : [];
+    render(); drawn = yer() + view;
+    const n = el('#hsf'); if (n) old.forEach(([k, v]) => { const e = n.elements[k]; if (e) typeof v === 'boolean' ? e.checked = v : e.value = v; });
+  };
+  const ac = v => { view = v; if (yer() !== 'giris') go('giris'); else { render(); window.scrollTo(0, 0); } drawn = 'giris' + v; };
   const syncOn = () => !!(u && M.h?.onay_at);
 
   const HATA = {
@@ -37,9 +46,9 @@ window.HS = (() => {
         c = supabase.createClient(CFG.url, CFG.key, { auth: { storageKey: OTURUM, flowType: 'implicit' } });
         // Bu geri çağrının içinde istemci beklenirse kilitlenir, işi bir sonraki tura bırak.
         c.auth.onAuthStateChange((ev, ses) => setTimeout(() => {
-          if (ev === 'PASSWORD_RECOVERY') { view = 'yeni'; err = ''; tab = 'hesap'; }
+          if (ev === 'PASSWORD_RECOVERY') { view = 'yeni'; err = ''; setKapi(false); stack = [{ v: 'giris' }]; render(); }
           if (ses?.user) enter(ses.user);
-          else if (ev === 'SIGNED_OUT' && u) { u = null; view = 'giris'; render(); }
+          else if (ev === 'SIGNED_OUT' && u) { u = null; view = 'giris'; if (!draft && !inc) render(); }
         }, 0));
         ok(c);
       };
@@ -48,10 +57,10 @@ window.HS = (() => {
     });
   }
 
-  let entering = '';
+  let entering = '', fresh = false;
   async function enter(user) {
     if (u?.id === user.id || entering === user.id) { if (view === 'yeni') draw(); return; }
-    entering = user.id;
+    entering = user.id; const giriste = fresh || yer() === 'giris' || needRole(); fresh = false;
     try {
       let { data: h, error } = await c.from('hesap').select('rol,ad,telefon,onay_at').eq('id', user.id).maybeSingle();
       if (error) throw error;
@@ -64,9 +73,12 @@ window.HS = (() => {
       if (M.uid !== user.id) M = { ...bos(), uid: user.id, pend: M.pend, skip: S.profiles.map(p => p.id) };
       M.h = h; keep(); u = user; err = ''; info = '';
       // yeni cihaz: ilk ekranda seçim yapılmadıysa hesaptaki rol geçerli
-      if (!S.role && !S.coach.on && !S.profiles.length) { S.coach.on = h.rol === 'a'; S.role = 'o'; save(); }
       if (view !== 'yeni') view = 'hesap';
-      if (!typing() || tab === 'hesap') render();
+      // giriş ekranından gelindiyse hesabın türü görünümü belirler
+      if (giriste && view !== 'yeni') {
+        S.coach.on = h.rol === 'a'; S.role = 'o'; setKapi(false); save(); stack = []; tab = h.onay_at ? home() : 'hesap'; render(); window.scrollTo(0, 0);
+        toast(h.rol === 'a' ? 'Antrenör hesabınla giriş yaptın.' : 'Öğrenci hesabınla giriş yaptın.');
+      } else if (!typing() || acc()) draw();
       await sync();
     } catch (e) {
       // Bağlantı yoksa oturum açık kalır, kayıtlar cihazda birikir
@@ -174,7 +186,7 @@ window.HS = (() => {
     finally {
       running = false;
       if (again) { again = false; timer = setTimeout(sync, 1500); }
-      if ((changed || tab === 'hesap') && !typing() && !draft && !inc) { week = autoWeek(cur()); render(); }
+      if (!typing() && !draft && !inc) { if (changed) { if (!stack.length) week = autoWeek(cur()); render(); } else draw(); }
     }
   }
   // eşitleme dışı kayıt: yeniden eşitleme başlatmadan yazar
@@ -184,44 +196,56 @@ window.HS = (() => {
 
   /* --- Ekranlar --- */
   const btn = (k, t, cls = '') => `<button type="button" data-hs="${k}" class="${cls}" ${busy ? 'disabled' : ''}>${t}</button>`;
-  const tehlike = (k, t) => btn(k, arm === k ? 'Emin misin? Tekrar bas' : t);
-  const notes = () => (err ? `<p class="note" role="alert">${esc(err)}</p>` : '') + (info ? `<p role="status"><b>${esc(info)}</b></p>` : '');
+  const tehlike = (k, t) => btn(k, arm === k ? 'Emin misin? Tekrar bas' : t, 'bad');
+  const notes = () => (err ? `<p class="note bad" role="alert">${esc(err)}</p>` : '') + (info ? `<p class="note" role="status">${esc(info)}</p>` : '');
   const mailF = () => field('E-posta', 'mail', mail, 'email', 'required autocomplete="email" maxlength="120" autocapitalize="none"');
   const pass = (l, a) => field(l, 'sifre', '', 'password', `required autocomplete="${a}" maxlength="72" ${a === 'new-password' ? 'minlength="8"' : ''}`);
-  const gBtn = () => google ? `<div class="row">${btn('google', 'Google ile devam et')}</div>` : '';
-  const skipBtn = () => u ? '' : `<div class="row">${btn('atla', 'Hesapsız devam et')}</div>`;
+  const gBtn = () => google ? `<div class="row" style="margin-bottom:14px">${btn('google', 'Google ile devam et')}</div>` : '';
+  const ana = t => `<button class="primary" ${busy ? 'disabled' : ''}>${busy ? 'Bekle…' : t}</button>`;
+  const skipBtn = () => u ? '' : btn('atla', 'Hesapsız devam et', 'lnk');
   const RIZA = 'Profil, antrenman, kilo, ağrı ve hassas bölge kayıtların Almanya\'daki sunucumuzda (Supabase) hesabında saklanır. Sağlık taraması ve hamilelik yanıtların gönderilmez, yalnızca bu cihazda kalır.';
-  function authHtml() {
-    if (view === 'yeni') return `<section class="hero"><h2>Yeni şifreni belirle</h2></section><form id="hsf" class="card">${notes()}<div class="grid">${pass('Yeni şifre (en az 8 karakter)', 'new-password')}</div><div class="row" style="margin-top:12px"><button class="primary" ${busy ? 'disabled' : ''}>Şifreyi kaydet</button></div></form>`;
-    if (view === 'posta') return `<section class="hero"><h2>E-postanı kontrol et</h2><p><b>${esc(mail)}</b> adresine bir onay linki gönderdik. Linke dokununca hesabın açılır. Gelmediyse istenmeyen klasörüne de bak.</p></section><div class="card">${notes()}<div class="row">${btn('tekrar', 'Tekrar gönder')}${btn('giris', 'Giriş yap', 'primary')}</div>${skipBtn()}</div>`;
-    if (view === 'unuttum') return `<section class="hero"><h2>Şifreni sıfırla</h2><p>E-postana yeni şifre belirlemen için bir link göndeririz.</p></section><form id="hsf" class="card">${notes()}<div class="grid">${mailF()}</div><div class="row"><button class="primary" ${busy ? 'disabled' : ''}>Link gönder</button>${btn('giris', 'Vazgeç')}</div></form>`;
-    if (view === 'kayit') return `<section class="hero"><h2>Hesap aç</h2><p>${S.coach.on ? 'Öğrencilerin ve ödemelerin her cihazında aynı olur.' : 'Programın ve antrenmanların her cihazında aynı olur.'}</p></section><form id="hsf" class="card">${notes()}${gBtn()}
-      <div class="grid"><label class="f">Hesap türü<select name="rol"><option value="o" ${S.coach.on ? '' : 'selected'}>Öğrenci</option><option value="a" ${S.coach.on ? 'selected' : ''}>Antrenör</option></select></label>${field('Ad soyad', 'ad', '', 'text', 'required maxlength="60" autocomplete="name"')}${mailF()}${pass('Şifre (en az 8 karakter)', 'new-password')}${field('Telefon (isteğe bağlı)', 'tel', '', 'tel', 'autocomplete="tel" placeholder="05xx xxx xx xx"')}</div>
-      <label class="q"><input type="checkbox" name="yas" required><span>18 yaşından büyüğüm veya velimin izni var.</span></label>
-      <p class="mut">Bilgilerinin nasıl kullanıldığı <a href="gizlilik" target="_blank" rel="noopener">gizlilik politikasında</a> yazar.</p>
-      <div class="row"><button class="primary" ${busy ? 'disabled' : ''}>Hesap aç</button>${btn('giris', 'Zaten hesabım var')}</div></form>${skipBtn()}`;
-    return `<section class="hero"><h2>Giriş yap</h2></section><form id="hsf" class="card">${notes()}${gBtn()}<div class="grid">${mailF()}${pass('Şifre', 'current-password')}</div><div class="row"><button class="primary" ${busy ? 'disabled' : ''}>Giriş yap</button>${btn('kayit', 'Hesap aç')}${btn('unuttum', 'Şifremi unuttum')}</div></form>${skipBtn()}`;
+  const baslik = () => ({ yeni: 'Yeni şifre', posta: 'E-postanı kontrol et', unuttum: 'Şifreni sıfırla', kayit: S.coach.on ? 'Antrenör hesabı aç' : 'Öğrenci hesabı aç' })[view] || 'Giriş yap';
+  function giris() {
+    if (view === 'yeni') return `<form id="hsf">${notes()}<div class="card">${pass('Yeni şifre (en az 8 karakter)', 'new-password')}</div><div class="row">${ana('Şifreyi kaydet')}</div></form>`;
+    if (view === 'posta') return `${notes()}<div class="card"><p><b>${esc(mail)}</b> adresine bir onay linki gönderdik. Linke dokununca hesabın açılır.</p><p class="mut">Gelmediyse istenmeyen klasörüne de bak.</p></div><div class="row">${btn('tekrar', 'Tekrar gönder')}${btn('giris', 'Giriş yap', 'primary')}</div>${skipBtn()}`;
+    if (view === 'unuttum') return `<form id="hsf">${notes()}<p>E-postana yeni şifre belirlemen için bir link göndeririz.</p><div class="card">${mailF()}</div><div class="row">${btn('giris', 'Vazgeç')}${ana('Link gönder')}</div></form>`;
+    const k = view === 'kayit';
+    return `${pendNote()}<div class="seg" role="group">${btn('kayit', 'Hesap aç', k ? 'on' : '')}${btn('giris', 'Giriş yap', k ? '' : 'on')}</div>${k ? `<p class="mut">${S.coach.on ? 'Öğrencilerin ve ödemelerin her cihazında aynı olur.' : 'Programın ve antrenmanların her cihazında aynı olur.'}</p>` : ''}
+      <form id="hsf">${notes()}${gBtn()}<div class="card"><div class="grid" style="grid-template-columns:1fr">${k ? field('Ad soyad', 'ad', '', 'text', 'required maxlength="60" autocomplete="name"') : ''}${mailF()}${pass(k ? 'Şifre (en az 8 karakter)' : 'Şifre', k ? 'new-password' : 'current-password')}${k ? field('Telefon (isteğe bağlı)', 'tel', '', 'tel', 'autocomplete="tel" placeholder="05xx xxx xx xx"') : ''}</div></div>
+      ${k ? '<label class="q"><input type="checkbox" name="yas" required><span>18 yaşından büyüğüm veya velimin izni var.</span></label><p class="mut">Bilgilerinin nasıl kullanıldığı <a href="gizlilik" target="_blank" rel="noopener">gizlilik politikasında</a> yazar.</p>' : ''}
+      <div class="row">${ana(k ? 'Hesap aç' : 'Giriş yap')}</div>${k ? '' : btn('unuttum', 'Şifremi unuttum', 'lnk')}</form>${skipBtn()}`;
   }
   const saat = t => { const d = new Date(t); return `${d.toDateString() === new Date().toDateString() ? 'bugün' : d.toLocaleDateString('tr-TR')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-  function html() {
-    if (!u && hasSession() && M.h && !err) return '<section class="hero"><h2>Hesabın açılıyor</h2></section>';
-    if (!u || view === 'yeni') return pendNote() + authHtml();
+  // Hesabım ekranının üstü: kim giriş yaptı, eşitleme durumu ve çıkış
+  function kimlik() {
+    if (!CFG) return '';
+    if (!u && hasSession() && M.h && !err) return '<div class="card"><p class="st off">Hesabın açılıyor</p></div>';
+    if (!u) return `${notes()}<div class="card"><div class="who"><span class="av">${svg(IC.hesap)}</span><div><h2>Giriş yapmadın</h2><span class="mut">${S.coach.on ? 'Antrenör' : 'Öğrenci'} görünümündesin. Kayıtların yalnızca bu telefonda.</span></div></div><div class="row">${btn('giris', 'Giriş yap', 'primary')}${btn('kayit', 'Hesap aç')}</div>${btn('kapi', 'Giriş ekranına dön', 'lnk')}</div>${pendCards()}`;
     const n = M.skip.filter(id => S.profiles.some(p => p.id === id)).length, h = M.h;
-    const durum = online === 'sürüyor' ? 'Eşitleniyor…' : online === 'bekliyor' ? 'İnternet gelince eşitlenecek. Kayıtların bu cihazda duruyor.' : online === 'hata' ? 'Eşitlenemedi. Kayıtların bu cihazda duruyor, birazdan tekrar denenecek.' : M.son ? `Son eşitleme: ${saat(M.son)}.` : '';
-    const bag = M.dv.filter(x => x.ben === 'o' && x.ok).map(x => S.profiles.find(p => p.id === x.pid)).filter(Boolean);
-    return `<section class="hero"><h2>${esc(h.ad || 'Hesabım')}</h2><p>${esc(u.email || '')}, ${h.rol === 'a' ? 'antrenör' : 'öğrenci'} hesabı</p></section>${notes()}
+    const durum = online === 'sürüyor' ? 'Eşitleniyor…' : online === 'bekliyor' ? 'İnternet gelince eşitlenecek. Kayıtların bu cihazda duruyor.' : online === 'hata' ? 'Eşitlenemedi, birazdan tekrar denenecek. Kayıtların bu cihazda duruyor.' : M.son ? `Eşitleme açık. Son: ${saat(M.son)}` : 'Eşitleme açık';
+    return `${notes()}<div class="card"><div class="who"><span class="av">${initials(h.ad || u.email)}</span><div><h2>${esc(h.ad || 'Hesabım')}</h2><span class="mut">${esc(u.email || '')}</span></div></div><p><span class="badge">${h.rol === 'a' ? 'Antrenör' : 'Öğrenci'} hesabı</span></p>${h.onay_at ? `<p class="st ${online ? 'off' : ''}">${durum}</p>` : '<p class="st off">Kayıtların henüz hesabında değil</p>'}
+      <div class="row">${h.onay_at ? btn('esitle', 'Şimdi eşitle') : ''}<button type="button" data-go="cikis" class="bad">Çıkış yap</button></div></div>
     ${!h.onay_at ? `<div class="card"><h3>Kayıtlarını hesabına taşı</h3><p>${RIZA}</p>${S.coach.on ? '<p>Öğrencilerinin bilgileri de hesabına taşınır. Taşımadan önce onlardan izin al.</p>' : ''}<p class="mut">Bu cihazdaki kopya silinmez. Onayını istediğin zaman geri alabilirsin.</p><div class="row">${btn('onay', 'Onaylıyorum, taşı', 'primary')}</div></div>`
-      : `<div class="card"><h3>Eşitleme açık</h3><p>${durum}</p><div class="row">${btn('esitle', 'Şimdi eşitle')}</div>${n ? `<p><b>Bu cihazda hesabında olmayan ${n} profil var.</b> Sana aitse hesabına ekleyebilirsin.</p><div class="row">${btn('tasi', 'Hesabıma ekle', 'primary')}</div>` : ''}</div>`}
-    ${pendCards()}
+      : n ? `<div class="card"><h3>Hesabında olmayan ${n} profil var</h3><p>Bu cihazdaki ${n} profil sana aitse hesabına ekleyebilirsin.</p><div class="row">${btn('tasi', 'Hesabıma ekle', 'primary')}</div></div>` : ''}
+    ${pendCards()}${rows([rw('kalkan', 'Hesap bilgileri', 'Ad, telefon, paylaşım, hesabı silme', 'data-go="hesapbilgi"')])}`;
+  }
+  function bilgi() {
+    if (!u) return '<div class="card"><p>Önce giriş yap.</p></div>';
+    const h = M.h, bag = M.dv.filter(x => x.ben === 'o' && x.ok).map(x => S.profiles.find(p => p.id === x.pid)).filter(Boolean);
+    return `${notes()}<form id="hsf" class="card"><div class="grid" style="grid-template-columns:1fr">${field('Ad soyad', 'ad', h.ad, 'text', 'required maxlength="60" autocomplete="name"')}${field('Telefon (isteğe bağlı)', 'tel', h.telefon ? '+' + h.telefon : '', 'tel', 'autocomplete="tel" placeholder="05xx xxx xx xx"')}</div><div class="row">${ana('Kaydet')}</div></form>
     ${bag.map(p => `<div class="card"><h3>Antrenörün ${esc(p.k?.n || '')} kayıtlarını görüyor</h3><p class="mut">Antrenmanların, kilon, ağrı işaretlerin ve değiştirdiğin hareketler. Kapatınca yenilerini göremez, daha önce gördükleri onda kalır.</p><div class="row"><button type="button" data-hs="kes" data-pid="${esc(p.id)}">${arm === 'kes' + p.id ? 'Emin misin? Tekrar bas' : 'Paylaşımı kapat'}</button></div></div>`).join('')}
-    <form id="hsf" class="card"><h3>Bilgilerin</h3><div class="grid">${field('Ad soyad', 'ad', h.ad, 'text', 'required maxlength="60" autocomplete="name"')}${field('Telefon (isteğe bağlı)', 'tel', h.telefon ? '+' + h.telefon : '', 'tel', 'autocomplete="tel" placeholder="05xx xxx xx xx"')}</div><div class="row" style="margin-top:12px"><button class="primary" ${busy ? 'disabled' : ''}>Kaydet</button></div></form>
-    <div class="card"><h3>Çıkış</h3><div class="row">${btn('cik', 'Çıkış yap')}${tehlike('ciksil', 'Çıkış yap ve bu cihazdaki kayıtları sil')}</div><p class="mut">Telefon başkasınınsa ikincisini seç. Hesabındaki kayıtlar durur.</p></div>
-    <details class="card"><summary><b>Hesabı veya buluttaki kayıtları sil</b></summary>${h.onay_at ? `<p>Eşitlemeyi kapatınca buluttaki kayıtların ve antrenör bağlantıların silinir, bu cihazdakiler kalır.</p><div class="row">${tehlike('kapat', 'Eşitlemeyi kapat ve buluttakileri sil')}</div>` : ''}<p>Hesabını silince e-postan, telefonun ve buluttaki bütün kayıtların kalıcı olarak silinir. Bu cihazdaki kayıtlar kalır.</p><div class="row">${tehlike('sil', 'Hesabımı kalıcı olarak sil')}</div></details>`;
+    ${h.onay_at ? `<div class="card"><h3>Eşitlemeyi kapat</h3><p>Buluttaki kayıtların ve antrenör bağlantıların silinir, bu cihazdakiler kalır.</p><div class="row">${tehlike('kapat', 'Kapat ve buluttakileri sil')}</div></div>` : ''}
+    <div class="card"><h3>Hesabı sil</h3><p>E-postan, telefonun ve buluttaki bütün kayıtların kalıcı olarak silinir. Bu cihazdaki kayıtlar kalır.</p><div class="row">${tehlike('sil', 'Hesabımı kalıcı olarak sil')}</div></div>`;
+  }
+  function cikis() {
+    if (!u) return '<div class="card"><p>Zaten çıkış yaptın.</p></div>';
+    return `${notes()}<div class="card"><h3>Bu telefon senin mi?</h3><p>Kayıtların telefonda kalır, tekrar girince kaldığın yerden devam edersin.</p><div class="row">${btn('cik', busy ? 'Bekle…' : 'Çıkış yap', 'primary')}</div></div>
+    <div class="card"><h3>Telefon başkasının mı?</h3><p>Çıkış yaparken kayıtların bu telefondan da silinir. Hesabındakiler durur.</p><div class="row">${tehlike('ciksil', 'Çıkış yap ve kayıtları sil')}</div></div>`;
   }
   /* --- Antrenör ve öğrenci bağlantısı --- */
   const pendList = () => Object.keys(M.pend).map(id => S.profiles.find(p => p.id === id && p.k)).filter(Boolean);
   const pendNote = () => pendList().length ? '<p class="note">Antrenörünle paylaşmak için önce hesap aç veya giriş yap.</p>' : '';
-  const pendCards = () => pendList().map(p => `<div class="card"><h3>${esc(p.k.n || 'Antrenörün')} antrenmanlarını canlı görsün mü?</h3><p>Yaptığın antrenmanları, kilonu, ağrı işaretlerini ve değiştirdiğin hareketleri görür. Rapor göndermen gerekmez, istediğin an kapatabilirsin.</p><div class="row">${syncOn() || !u ? `<button type="button" class="primary" data-hs="kabul" data-pid="${esc(p.id)}">Paylaş</button>` : '<span class="mut">Önce yukarıdan kayıtlarını hesabına taşı.</span>'}<button type="button" data-hs="red" data-pid="${esc(p.id)}">Şimdi değil</button></div></div>`).join('');
+  const pendCards = () => pendList().map(p => `<div class="card"><h3>${esc(p.k.n || 'Antrenörün')} antrenmanlarını canlı görsün mü?</h3><p>Yaptığın antrenmanları, kilonu, ağrı işaretlerini ve değiştirdiğin hareketleri görür. Rapor göndermen gerekmez, istediğin an kapatabilirsin.</p><div class="row">${syncOn() || !u ? `<button type="button" class="primary" data-hs="kabul" data-pid="${esc(p.id)}">Paylaş</button>` : (yer() === 'hesap' ? '<span class="mut">Önce yukarıdan kayıtlarını hesabına taşı.</span>' : '<button type="button" class="primary" data-tab="hesap">Önce kayıtlarını hesabına taşı</button>')}<button type="button" data-hs="red" data-pid="${esc(p.id)}">Şimdi değil</button></div></div>`).join('');
 
   const run = async f => { if (busy) return; busy = true; err = ''; info = ''; draw(); try { await f(); } catch (e) { err = hata(e); } finally { busy = false; draw(); } };
   const chk = r => { if (r.error) throw r.error; return r.data; };
@@ -231,6 +255,8 @@ window.HS = (() => {
     const ids = new Set(Object.keys(M.b)); S.profiles = S.profiles.filter(p => !ids.has(p.id)); S.cur = S.profiles[0]?.id || null;
     S.coach = cleanCoach(); S.role = ''; LV = null; lvSave(); try { localStorage.removeItem(LOGKEY); } catch (_) {} dropBackup(); store();
   }
+  // çıkıştan sonra giriş ekranı açılır
+  function cikti(t) { u = null; view = 'giris'; setKapi(true); stack = []; tab = home(); render(); window.scrollTo(0, 0); toast(t); }
   const pendingLocal = () => S.profiles.some(p => !M.skip.includes(p.id) && M.b[p.id]?.h !== hOf(pack(p)));
 
   function submit(form, f) {
@@ -238,12 +264,12 @@ window.HS = (() => {
     const m = String(f.get('mail') || '').trim().toLowerCase(), pw = f.get('sifre'); if (m) mail = m;
     run(async () => {
       await load();
-      if (view === 'yeni') { chk(await c.auth.updateUser({ password: pw })); view = 'hesap'; info = 'Şifren değişti.'; }
+      if (view === 'yeni') { chk(await c.auth.updateUser({ password: pw })); view = 'hesap'; S.role = S.role || 'o'; stack = []; tab = 'hesap'; info = 'Şifren değişti.'; }
       else if (u) { const t = String(f.get('tel') || ''), tel = phone(t); if (t.trim() && !tel) { err = 'Telefon numarasını kontrol et.'; return; } M.h = chk(await c.from('hesap').update({ ad: f.get('ad').trim(), telefon: tel }).eq('id', u.id).select('rol,ad,telefon,onay_at').single()); keep(); info = 'Bilgilerin kaydedildi.'; }
       else if (view === 'unuttum') { chk(await c.auth.resetPasswordForEmail(m, { redirectTo: back() })); info = 'Bu e-postayla bir hesap varsa sıfırlama linki birkaç dakika içinde gelir.'; }
       else if (view === 'kayit') {
         const t = String(f.get('tel') || ''), tel = phone(t); if (t.trim() && !tel) { err = 'Telefon numarasını kontrol et veya boş bırak.'; return; }
-        const r = chk(await c.auth.signUp({ email: m, password: pw, options: { emailRedirectTo: back(), data: { rol: f.get('rol'), ad: f.get('ad').trim(), telefon: tel } } }));
+        const r = chk(await c.auth.signUp({ email: m, password: pw, options: { emailRedirectTo: back(), data: { rol: S.coach.on ? 'a' : 'o', ad: f.get('ad').trim(), telefon: tel } } }));
         if (!r.session && r.user && !r.user.identities?.length) { view = 'giris'; err = HATA.user_already_exists; } else if (!r.session) view = 'posta';
       }
       else { const r = await c.auth.signInWithPassword({ email: m, password: pw }); if (r.error?.code === 'email_not_confirmed') view = 'posta'; chk(r); await enter(r.data.user); }
@@ -254,10 +280,11 @@ window.HS = (() => {
     const pid = b?.dataset?.pid || '';
     if (['ciksil', 'kapat', 'sil', 'kes'].includes(k)) { if (arm !== k + pid) { arm = k + pid; b.textContent = 'Emin misin? Tekrar bas'; return; } }
     arm = '';
-    if (['giris', 'kayit', 'unuttum'].includes(k)) { view = k; err = info = ''; askRole = false; tab = 'hesap'; prep(); render(); window.scrollTo(0, 0); return; }
-    if (k === 'atla') { tab = S.coach.on ? 'antrenor' : cur() ? 'plan' : 'profil'; render(); window.scrollTo(0, 0); return; }
+    if (['giris', 'kayit', 'unuttum'].includes(k)) { err = info = ''; prep(); ac(k); return; }
+    if (k === 'kapi') { setKapi(true); err = info = ''; stack = []; tab = home(); render(); window.scrollTo(0, 0); return; }
+    if (k === 'atla') { setKapi(false); S.role = 'o'; save(); stack = []; tab = home(); render(); window.scrollTo(0, 0); return; }
     if (k === 'red') { delete M.pend[pid]; keep(); render(); return; }
-    if (k === 'kabul' && !syncOn()) { if (!u) view = 'kayit'; tab = 'hesap'; prep(); render(); window.scrollTo(0, 0); return; }
+    if (k === 'kabul' && !syncOn()) { prep(); if (u) setTab('hesap'); else ac('kayit'); return; }
     run(async () => {
       await load();
       if (k === 'google') chk(await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } }));
@@ -267,41 +294,44 @@ window.HS = (() => {
       if (k === 'esitle') await sync();
       if (k === 'kabul') {
         await sync(); // antrenör ilk kaydı hemen görsün
-        if (chk(await c.rpc('davet_kabul', { p_kod: M.pend[pid], p_pid: pid }))) { delete M.pend[pid]; M.dv.push({ pid, ben: 'o', ok: true }); keep(); toast('Antrenörün artık antrenmanlarını görüyor.'); if (tab !== 'hesap') render(); }
+        if (chk(await c.rpc('davet_kabul', { p_kod: M.pend[pid], p_pid: pid }))) { delete M.pend[pid]; M.dv.push({ pid, ben: 'o', ok: true }); keep(); toast('Antrenörün artık antrenmanlarını görüyor.'); if (!acc()) render(); }
         else toast('Antrenörünün daveti bulunamadı. Uygulamasını açıp internete bağlanmasını iste, sonra tekrar dene.', true);
       }
       if (k === 'kes') { chk(await c.from('davet').delete().eq('pid', pid).eq('ogrenci', u.id)); M.dv = M.dv.filter(x => x.pid !== pid || x.ben !== 'o'); keep(); info = 'Paylaşım kapandı.'; }
-      if (k === 'cik') { await sync(); await c.auth.signOut({ scope: 'local' }); u = null; view = 'giris'; info = 'Çıkış yaptın. Kayıtların bu cihazda duruyor.'; }
+      if (k === 'cik') { await sync(); await c.auth.signOut({ scope: 'local' }); cikti('Çıkış yaptın.'); }
       if (k === 'ciksil') {
         if (syncOn()) await sync();
         if (!syncOn() || online || pendingLocal()) { err = 'Kayıtların hesabına tam aktarılmadı, bu yüzden silinmedi. Önce eşitlemeyi aç veya internetini kontrol et.'; return; }
-        await c.auth.signOut({ scope: 'local' }); u = null; removeLocal(); forget(); toast('Çıkış yaptın, kayıtlar bu cihazdan silindi.'); setTimeout(() => { tab = 'profil'; askRole = true; render(); }, 0);
+        await c.auth.signOut({ scope: 'local' }); u = null; removeLocal(); forget(); cikti('Çıkış yaptın, kayıtlar bu cihazdan silindi.');
       }
       if (k === 'kapat') { M.h.onay_at = null; clearTimeout(timer); chk(await c.from('hesap').update({ onay_at: null }).eq('id', u.id)); chk(await c.from('davet').delete().or(`antrenor.eq.${u.id},ogrenci.eq.${u.id}`)); chk(await c.from('kayit').delete().eq('user_id', u.id)); M.b = {}; M.dv = []; M.rp = {}; keep(); info = 'Eşitleme kapandı, buluttaki kayıtların silindi.'; }
-      if (k === 'sil') { chk(await c.rpc('hesabimi_sil')); await c.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); info = 'Hesabın ve buluttaki kayıtların silindi. Bu cihazdaki kayıtlar duruyor.'; }
+      if (k === 'sil') { chk(await c.rpc('hesabimi_sil')); await c.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); cikti('Hesabın ve buluttaki kayıtların silindi.'); }
     });
   }
   // Google düğmesi yalnızca sunucuda açıksa görünür
   let prepped = false;
-  function prep() { if (prepped) return; prepped = true; load().catch(() => {}); fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.json()).then(s => { google = !!s.external?.google; if (google && tab === 'hesap' && !u && !typing()) render(); }).catch(() => { prepped = false; }); }
+  function prep() { if (prepped) return; prepped = true; load().catch(() => {}); fetch(CFG.url + '/auth/v1/settings', { headers: { apikey: CFG.key } }).then(r => r.json()).then(s => { google = !!s.external?.google; if (google && !u && !typing()) draw(); }).catch(() => { prepped = false; }); }
   function start() {
     if (!CFG) return;
     const q = new URLSearchParams(location.hash.slice(1));
-    if (q.get('error_code') || q.get('error')) { err = HATA[q.get('error_code')] || 'Giriş tamamlanamadı. Tekrar dene.'; tab = 'hesap'; askRole = false; history.replaceState(null, '', location.pathname + location.search); render(); }
-    if (q.get('access_token')) { tab = 'hesap'; askRole = false; render(); }
+    if (q.get('error_code') || q.get('error')) { err = HATA[q.get('error_code')] || 'Giriş tamamlanamadı. Tekrar dene.'; stack = [{ v: 'giris' }]; history.replaceState(history.state, '', location.pathname + location.search); render(); }
+    if (q.get('access_token')) { fresh = true; stack = [{ v: 'giris' }]; render(); }
     if (hasSession() || q.get('access_token')) load().catch(() => { online = 'bekliyor'; });
     addEventListener('online', () => u ? sync() : hasSession() && load().catch(() => {}));
     D.addEventListener('visibilitychange', () => { if (D.visibilityState === 'hidden') { if (timer) sync(); } else if (Date.now() - M.son > 3e4) sync(); });
     setInterval(() => { if (D.visibilityState === 'visible' && navigator.onLine) sync(); }, 12e4);
   }
   return {
-    acik: !!CFG, html, submit, click, start, dirty, prep,
+    acik: !!CFG, giris, baslik, kimlik, bilgi, cikis, submit, click, start, dirty, prep,
+    get tanidik() { return !!M.uid; },
+    // görünüm değişince hesabın türü de değişir
+    rol() { const r = S.coach.on ? 'a' : 'o'; if (!u || !M.h || M.h.rol === r) return; M.h.rol = r; keep(); c.from('hesap').update({ rol: r }).eq('id', u.id).then(() => {}, () => {}); },
     get on() { return syncOn(); }, get user() { return u; },
     // program linkine eklenecek davet kodu
     kod(p) { if (!syncOn() || p.k || M.skip.includes(p.id)) return undefined; if (!p.c.inv) { p.c.inv = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, '-').replace(/\//g, '_'); save(); } sync(); return p.c.inv; },
     davet(kod, pid) { if (CFG && /^[\w-]{20,40}$/.test(kod || '') && !M.dv.some(x => x.pid === pid && x.ben === 'o')) { M.pend[pid] = kod; keep(); } },
     kart: () => CFG ? pendCards() : '',
     bagli: pid => M.dv.some(x => x.pid === pid && x.ben === 'a' && x.ok),
-    tanit: () => !CFG || u || hasSession() ? '' : `<div class="card"><h3>Kayıtların yalnızca bu cihazda</h3><p>Hesap açarsan telefon değişse de kaybolmaz, her cihazında aynı olur.</p><div class="row"><button class="primary" data-hs="kayit">Hesap aç</button><button data-hs="giris">Giriş yap</button></div></div>`
+    tanit: () => !CFG || u || hasSession() ? '' : `<div class="card"><h3>Kayıtların yalnızca bu cihazda</h3><p>Hesap açarsan telefon değişse de kaybolmaz, her cihazında aynı olur.</p><div class="row"><button data-hs="kayit">Hesap aç</button><button data-hs="giris">Giriş yap</button></div></div>`
   };
 })();
