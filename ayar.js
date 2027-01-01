@@ -9,4 +9,6 @@ AYAR.eski = !!AYAR.adres && location.hostname.endsWith('.github.io');
 AYAR.magaza = /[?&]magaza=1\b/.test(location.search);
 try { if (AYAR.magaza) sessionStorage.setItem('magaza', '1'); else AYAR.magaza = sessionStorage.getItem('magaza') === '1'; } catch (_) {}
 // Hesap sunucusu (Supabase, Frankfurt). Bu anahtar herkese açıktır, veriyi tablolardaki erişim kuralları korur.
-AYAR.sb = AYAR.eski ? null : { url: 'https://efgdlqnrsicxodujkrkk.supabase.co', key: 'sb_publishable_eRMEPQ0bBLB2YPmox2_0fQ_V3ng4aTo' };
+// Canlı adreste kapalı: onay e-postaları şimdilik herkese gitmiyor. Açmak için 'kisisel-antrenor.pages.dev' koşulunu buradan ve sw.js'den kaldır,
+// gizlilik sayfasının hesaplı hâlini ve hesap-sil.html'i geri getir. Önizleme adreslerinde açıktır.
+AYAR.sb = AYAR.eski || location.hostname === 'kisisel-antrenor.pages.dev' ? null : { url: 'https://efgdlqnrsicxodujkrkk.supabase.co', key: 'sb_publishable_eRMEPQ0bBLB2YPmox2_0fQ_V3ng4aTo' };

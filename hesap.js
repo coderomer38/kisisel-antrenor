@@ -218,7 +218,7 @@ window.HS = (() => {
   const saat = t => { const d = new Date(t); return `${d.toDateString() === new Date().toDateString() ? 'bugün' : d.toLocaleDateString('tr-TR')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   // Hesabım ekranının üstü: kim giriş yaptı, eşitleme durumu ve çıkış
   function kimlik() {
-    if (!CFG) return '';
+    if (!CFG) return `<div class="card"><div class="who"><span class="av">${svg(IC.hesap)}</span><div><h2>${S.coach.on ? 'Antrenör' : 'Öğrenci'} görünümü</h2><span class="mut">Kayıtların yalnızca bu telefonda durur.</span></div></div><div class="row">${btn('kapi', 'Giriş ekranına dön')}</div></div>`;
     if (!u && hasSession() && M.h && !err) return '<div class="card"><p class="st off">Hesabın açılıyor</p></div>';
     if (!u) return `${notes()}<div class="card"><div class="who"><span class="av">${svg(IC.hesap)}</span><div><h2>Giriş yapmadın</h2><span class="mut">${S.coach.on ? 'Antrenör' : 'Öğrenci'} görünümündesin. Kayıtların yalnızca bu telefonda.</span></div></div><div class="row">${btn('giris', 'Giriş yap', 'primary')}${btn('kayit', 'Hesap aç')}</div>${btn('kapi', 'Giriş ekranına dön', 'lnk')}</div>${pendCards()}`;
     const n = M.skip.filter(id => S.profiles.some(p => p.id === id)).length, h = M.h;

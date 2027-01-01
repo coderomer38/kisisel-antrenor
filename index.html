@@ -1188,7 +1188,7 @@ function setKapi(v){kapi=v;try{v?localStorage.setItem(KAPI,'1'):localStorage.rem
 const hasCoach=()=>S.profiles.some(p=>p.k);
 // ilk açılışta bir kez sorulur; antrenöründen linkle gelen öğrenciye sorulmaz
 const needRole=()=>!draft&&!NEW&&!stack.length&&(kapi||!LV&&!S.coach.on&&!S.role&&!hasCoach());
-function roleHtml(){const n=S.profiles.length,a=HS.acik;return `<div class="gate">${MARK}<h1>Kişisel Antrenör</h1><p>${n?'Kayıtların bu telefonda duruyor. ':''}Hangi hesapla devam edeceksin?</p></div>
+function roleHtml(){const n=S.profiles.length,a=HS.acik;return `<div class="gate">${MARK}<h1>Kişisel Antrenör</h1><p>${n?'Kayıtların bu telefonda duruyor. ':''}${a?'Hangi hesapla devam edeceksin?':'Nasıl kullanacaksın?'}</p></div>
   <button class="role dk" data-role="a">${svg(IC.antrenor)}<span class="tx"><b>Antrenör${a?' hesabı':''}</b><span>Öğrencilerine program gönder, antrenmanlarını ve ödemelerini takip et.</span></span>${svg(CV,'ic cv')}</button>
   <button class="role" data-role="o">${svg(IC.bugun)}<span class="tx"><b>Öğrenci${a?' hesabı':''}</b><span>Programını uygula, antrenmanlarını kaydet. Kendi başına çalışıyorsan da bunu seç.</span></span>${svg(CV,'ic cv')}</button>
   ${a&&!HS.user?'<button data-hs="giris">Hesabım var, giriş yap</button>':''}<button class="lnk" data-role="y">Yedeğim var, yükle</button>`;}
@@ -1406,7 +1406,7 @@ function guideHtml(){return `<div class="card"><h2>Rehber ve güvenlik</h2>
 <h3>Nasıl ilerlenir</h3><p>Aynı ağırlıkla tekrar aralığının üst sınırına rahatça ulaşınca ağırlığı küçük bir adım artır. Vücut ağırlığında daha zor varyasyona geç. 4., 8. ve 12. haftalar hafiftir. 12 hafta bitince seviye testini tekrarla ve 1. haftadan başla.</p>
 <h3>Ağırlık güvenliği</h3><p>Barbell squat ve bench press'te emniyet kolları veya gözcü kullan. Yeni bir hareketi önce hafif yükle ve mümkünse bir eğitmene göstererek öğren.</p>
 <h3>Hemen dur ve yardım al</h3><p>Göğüs ağrısı veya baskısı, bayılma hissi, alışılmadık nefes darlığı, çarpıntı, ani şiddetli baş ağrısı (acil: 112). Keskin eklem ağrısında hareketi bırak. Ateşliyken antrenman yapma.</p>
-<h3>Bilgilerin nerede</h3><p>Profilin ve kayıtların bu cihazın tarayıcısında saklanır. Hesap açıp eşitlemeye onay verirsen sağlık taraması yanıtların dışındakiler hesabında da saklanır. Bir linkle program veya rapor gönderdiğinde içindeki bilgiler o linkin kendisinde taşınır ve linki alan herkes görebilir. Bilgilerini silmek için Hesabım, Profil bilgilerim bölümünün son adımında "Profili sil"e bas.</p>
+<h3>Bilgilerin nerede</h3><p>Profilin ve kayıtların bu cihazın tarayıcısında saklanır. ${HS.acik?'Hesap açıp eşitlemeye onay verirsen sağlık taraması yanıtların dışındakiler hesabında da saklanır. ':''}Bir linkle program veya rapor gönderdiğinde içindeki bilgiler o linkin kendisinde taşınır ve linki alan herkes görebilir. Bilgilerini silmek için Hesabım, Profil bilgilerim bölümünün son adımında "Profili sil"e bas.</p>
 <h3>Kaynaklar</h3><p class="mut">WHO Fiziksel Aktivite Rehberi (2020); ACSM Direnç Antrenmanı Görüş Bildirisi (2026); ISSN Protein Görüş Bildirisi (2017); PAR-Q+ (2025). Set, süre ve ilerleme kuralları bu kaynaklardan yola çıkan uygulama tercihleridir; bu program tıbbi tavsiye veya yüz yüze eğitmen yerine geçmez.</p>
 <h3>Tıbbi uyarı</h3><p>Bu uygulama tıbbi cihaz değildir; hiçbir hastalığı teşhis, tedavi veya önleme amacı taşımaz. Egzersize başlamadan önce ve sağlığınla ilgili kararlarda doktoruna danış.</p>${GIZ}</div>`}
 function buildPrint(){
