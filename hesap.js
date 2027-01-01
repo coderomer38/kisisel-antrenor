@@ -25,7 +25,7 @@ window.HS = (() => {
     render(); drawn = yer() + view;
     const n = el('#hsf'); if (n) old.forEach(([k, v]) => { const e = n.elements[k]; if (e) typeof v === 'boolean' ? e.checked = v : e.value = v; });
   };
-  const ac = v => { view = v; if (yer() !== 'giris') go('giris'); else { render(); window.scrollTo(0, 0); } drawn = 'giris' + v; };
+  const ac = v => { view = v; if (yer() !== 'giris') go('giris'); else { render(); toTop(); } drawn = 'giris' + v; };
   const syncOn = () => !!(u && M.h?.onay_at);
 
   const HATA = {
@@ -76,7 +76,7 @@ window.HS = (() => {
       if (view !== 'yeni') view = 'hesap';
       // giriş ekranından gelindiyse hesabın türü görünümü belirler
       if (giriste && view !== 'yeni') {
-        S.coach.on = h.rol === 'a'; S.role = 'o'; setKapi(false); save(); stack = []; tab = h.onay_at ? home() : 'hesap'; render(); window.scrollTo(0, 0);
+        S.coach.on = h.rol === 'a'; S.role = 'o'; setKapi(false); save(); stack = []; tab = h.onay_at ? home() : 'hesap'; render(); toTop();
         toast(h.rol === 'a' ? 'Antrenör hesabınla giriş yaptın.' : 'Öğrenci hesabınla giriş yaptın.');
       } else if (!typing() || acc()) draw();
       await sync();
@@ -256,7 +256,7 @@ window.HS = (() => {
     S.coach = cleanCoach(); S.role = ''; LV = null; lvSave(); try { localStorage.removeItem(LOGKEY); } catch (_) {} dropBackup(); store();
   }
   // çıkıştan sonra giriş ekranı açılır
-  function cikti(t) { u = null; view = 'giris'; setKapi(true); stack = []; tab = home(); render(); window.scrollTo(0, 0); toast(t); }
+  function cikti(t) { u = null; view = 'giris'; setKapi(true); stack = []; tab = home(); render(); toTop(); toast(t); }
   const pendingLocal = () => S.profiles.some(p => !M.skip.includes(p.id) && M.b[p.id]?.h !== hOf(pack(p)));
 
   function submit(form, f) {
@@ -281,8 +281,8 @@ window.HS = (() => {
     if (['ciksil', 'kapat', 'sil', 'kes'].includes(k)) { if (arm !== k + pid) { arm = k + pid; b.textContent = 'Emin misin? Tekrar bas'; return; } }
     arm = '';
     if (['giris', 'kayit', 'unuttum'].includes(k)) { err = info = ''; prep(); ac(k); return; }
-    if (k === 'kapi') { setKapi(true); err = info = ''; stack = []; tab = home(); render(); window.scrollTo(0, 0); return; }
-    if (k === 'atla') { setKapi(false); S.role = 'o'; save(); stack = []; tab = home(); render(); window.scrollTo(0, 0); return; }
+    if (k === 'kapi') { setKapi(true); err = info = ''; stack = []; tab = home(); render(); toTop(); return; }
+    if (k === 'atla') { setKapi(false); S.role = 'o'; save(); stack = []; tab = home(); render(); toTop(); return; }
     if (k === 'red') { delete M.pend[pid]; keep(); render(); return; }
     if (k === 'kabul' && !syncOn()) { prep(); if (u) setTab('hesap'); else ac('kayit'); return; }
     run(async () => {
